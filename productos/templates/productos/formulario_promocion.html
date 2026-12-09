@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}{{ titulo }} - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'productos/panel_admin.css' %}"
+    >
+
+    <style>
+        .formulario-promocion-contenedor {
+            max-width: 820px;
+            margin: 0;
+        }
+
+        .formulario-promocion-contenedor .campo-promocion {
+            margin-bottom: 22px;
+        }
+
+        .formulario-promocion-contenedor label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #242424;
+        }
+
+        .formulario-promocion-contenedor input,
+        .formulario-promocion-contenedor select,
+        .formulario-promocion-contenedor textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid #cfcfcf;
+            background: #ffffff;
+            color: #242424;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .formulario-promocion-contenedor input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-height: auto;
+            padding: 0;
+            vertical-align: middle;
+            margin-top: 4px;
+        }
+
+        .campo-checkbox {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-checkbox .checkbox-linea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .errores-promocion {
+            margin-top: 8px;
+            color: #a52a2a;
+            font-size: 13px;
+        }
+
+        .errores-promocion ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+
+        .acciones-promocion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .acciones-promocion .boton-admin {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 18px;
+            background-color: #111111;
+            border: 1px solid #111111;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .acciones-promocion .boton-admin:hover {
+            background-color: #2b2b2b;
+            border-color: #2b2b2b;
+        }
+
+        .acciones-promocion .boton-secundario {
+            background-color: #ffffff;
+            border: 1px solid #9d9d9d;
+            color: #242424;
+        }
+
+        .acciones-promocion .boton-secundario:hover {
+            background-color: #f1f1f1;
+            border-color: #8a8a8a;
+        }
+
+        @media (max-width: 800px) {
+            .acciones-promocion {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acciones-promocion .boton-admin,
+            .acciones-promocion .boton-secundario {
+                width: 100%;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <header class="encabezado">
+        <div class="barra-superior">
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+                <a href="{% url 'lista_productos' %}">Catálogo</a>
+                <span>|</span>
+                <a href="{% url 'panel_marketing' %}">Marketing</a>
+                <span>|</span>
+                <a href="{% url 'reporte_ventas' %}">Reportes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="presentacion">
+            <h2>{{ titulo }}</h2>
+
+        </section>
+
+        <section class="formulario-promocion-contenedor">
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ formulario.non_field_errors }}
+
+                <div class="campo-promocion">
+                    <label for="{{ formulario.nombre.id_for_label }}">
+                        Nombre de la promoción
+                    </label>
+                    {{ formulario.nombre }}
+                    <div class="errores-promocion">
+                        {{ formulario.nombre.errors }}
+                    </div>
+                </div>
+
+                <div class="campo-promocion">
+                    <label for="{{ formulario.producto.id_for_label }}">
+                        Producto
+                    </label>
+                    {{ formulario.producto }}
+                    <div class="errores-promocion">
+                        {{ formulario.producto.errors }}
+                    </div>
+                </div>
+
+                <div class="campo-promocion">
+                    <label for="{{ formulario.descuento.id_for_label }}">
+                        Descuento (%)
+                    </label>
+                    {{ formulario.descuento }}
+                    <div class="errores-promocion">
+                        {{ formulario.descuento.errors }}
+                    </div>
+                </div>
+
+                <div class="campo-promocion">
+                    <label for="{{ formulario.fecha_inicio.id_for_label }}">
+                        Fecha de inicio
+                    </label>
+                    {{ formulario.fecha_inicio }}
+                    <div class="errores-promocion">
+                        {{ formulario.fecha_inicio.errors }}
+                    </div>
+                </div>
+
+                <div class="campo-promocion">
+                    <label for="{{ formulario.fecha_fin.id_for_label }}">
+                        Fecha de finalización
+                    </label>
+                    {{ formulario.fecha_fin }}
+                    <div class="errores-promocion">
+                        {{ formulario.fecha_fin.errors }}
+                    </div>
+                </div>
+
+                <div class="campo-promocion campo-checkbox">
+                    <label>Promoción habilitada</label>
+
+                    <div class="checkbox-linea">
+                        {{ formulario.activa }}
+                    </div>
+
+                    <div class="errores-promocion">
+                        {{ formulario.activa.errors }}
+                    </div>
+                </div>
+
+                <div class="acciones-promocion">
+                    <button type="submit" class="boton-admin">
+                        {{ texto_boton }}
+                    </button>
+
+                    <a
+                        href="{% url 'panel_marketing' %}"
+                        class="boton-admin boton-secundario"
+                    >
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

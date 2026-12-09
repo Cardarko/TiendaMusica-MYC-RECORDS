@@ -1,0 +1,447 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Panel de Soporte Técnico - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <!-- Estilos generales -->
+    <link
+        rel="stylesheet"
+        href="{% static 'productos/base.css' %}"
+    >
+
+    <!-- Estilos del panel -->
+    <link
+        rel="stylesheet"
+        href="{% static 'productos/panel_admin.css' %}"
+    >
+
+    <style>
+        /* Presentación */
+        .contenedor {
+            padding-bottom: 50px;
+        }
+
+        .presentacion {
+            margin-bottom: 30px;
+        }
+
+        .presentacion h2 {
+            margin-bottom: 9px;
+        }
+
+        .presentacion p {
+            margin: 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Resumen */
+        .resumen-soporte {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tarjeta-soporte {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 15px;
+            min-height: 100px;
+            padding: 20px;
+            box-sizing: border-box;
+            background: #fff;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+        }
+
+        .tarjeta-soporte span {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .tarjeta-soporte strong {
+            font-size: 30px;
+            font-weight: 700;
+            color: #111;
+            line-height: 1;
+        }
+
+        /* Solicitudes */
+        .seccion-solicitudes {
+            margin-bottom: 35px;
+        }
+
+        .cabecera-solicitudes {
+            margin-bottom: 20px;
+        }
+
+        .cabecera-solicitudes h3 {
+            margin: 0 0 8px;
+            font-size: 21px;
+        }
+
+        .cabecera-solicitudes p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Tabla */
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-soporte {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-soporte th,
+        .tabla-soporte td {
+            padding: 14px 12px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e9e9e9;
+            font-size: 13px;
+        }
+
+        .tabla-soporte th {
+            color: #555;
+            background: #fafafa;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .tabla-soporte tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .columna-centrada {
+            text-align: center !important;
+        }
+
+        .folio-solicitud {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .asunto-solicitud {
+            font-weight: 600;
+            color: #111;
+            overflow-wrap: anywhere;
+        }
+
+        .fecha-solicitud {
+            color: #666;
+            white-space: nowrap;
+        }
+
+        /* Estados */
+        .estado-soporte {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .estado-pendiente {
+            background: #f3f0e8;
+            color: #765a23;
+        }
+
+        .estado-proceso {
+            background: #eef1f5;
+            color: #485d79;
+        }
+
+        .estado-resuelta {
+            background: #eaf3eb;
+            color: #35663e;
+        }
+
+        /* Botones */
+        .boton-soporte {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            padding: 9px 14px;
+            box-sizing: border-box;
+            background: #111;
+            color: #fff;
+            border: 1px solid #111;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s ease;
+        }
+
+        .boton-soporte:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* Mensajes */
+        .mensajes-sistema {
+            margin-bottom: 20px;
+        }
+
+        .mensaje {
+            padding: 12px 15px;
+            border: 1px solid #dedede;
+            border-radius: 5px;
+            background: #fafafa;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .mensaje-success {
+            border-color: #d5e5d8;
+            background: #f2f8f3;
+            color: #35663e;
+        }
+
+        .mensaje-error {
+            border-color: #ebd5d5;
+            background: #fcf3f3;
+            color: #8c3535;
+        }
+
+        /* Adaptación */
+        @media (max-width: 950px) {
+            .resumen-soporte {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .resumen-soporte {
+                grid-template-columns: 1fr;
+            }
+
+            .tabla-soporte {
+                min-width: 760px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'panel_soporte' %}">
+                    Soporte Técnico
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>Panel de Soporte Técnico</h2>
+
+        </section>
+
+        <!-- Mensajes -->
+        {% if messages %}
+
+            <section class="mensajes-sistema" aria-live="polite">
+
+                {% for message in messages %}
+
+                    <p class="mensaje mensaje-{{ message.tags }}">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- Estadísticas -->
+        <section class="resumen-soporte">
+
+            <div class="tarjeta-soporte">
+                <span>Total de solicitudes</span>
+                <strong>{{ total_solicitudes }}</strong>
+            </div>
+
+            <div class="tarjeta-soporte">
+                <span>Pendientes</span>
+                <strong>{{ pendientes }}</strong>
+            </div>
+
+            <div class="tarjeta-soporte">
+                <span>En proceso</span>
+                <strong>{{ en_proceso }}</strong>
+            </div>
+
+            <div class="tarjeta-soporte">
+                <span>Resueltas</span>
+                <strong>{{ resueltas }}</strong>
+            </div>
+
+        </section>
+
+        <!-- Solicitudes -->
+        <section class="seccion-solicitudes">
+
+            <div class="cabecera-solicitudes">
+
+                <h3>Solicitudes recibidas</h3>
+
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-soporte">
+
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Cliente</th>
+                            <th>Asunto</th>
+                            <th>Fecha</th>
+
+                            <th class="columna-centrada">
+                                Estado
+                            </th>
+
+                            <th class="columna-centrada">
+                                Acción
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for solicitud in solicitudes %}
+
+                            <tr>
+
+                                <!-- Folio -->
+                                <td>
+                                    <span class="folio-solicitud">
+                                        #{{ solicitud.id }}
+                                    </span>
+                                </td>
+
+                                <!-- Cliente -->
+                                <td>
+                                    {{ solicitud.usuario.username }}
+                                </td>
+
+                                <!-- Asunto -->
+                                <td>
+                                    <span class="asunto-solicitud">
+                                        {{ solicitud.asunto }}
+                                    </span>
+                                </td>
+
+                                <!-- Fecha -->
+                                <td class="fecha-solicitud">
+                                    {{ solicitud.fecha_creacion|date:"d/m/Y H:i" }}
+                                </td>
+
+                                <!-- Estado -->
+                                <td class="columna-centrada">
+
+                                    {% if solicitud.estado == 'pendiente' %}
+
+                                        <span class="estado-soporte estado-pendiente">
+                                            Pendiente
+                                        </span>
+
+                                    {% elif solicitud.estado == 'en_proceso' %}
+
+                                        <span class="estado-soporte estado-proceso">
+                                            En proceso
+                                        </span>
+
+                                    {% elif solicitud.estado == 'resuelta' %}
+
+                                        <span class="estado-soporte estado-resuelta">
+                                            Resuelta
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado-soporte">
+                                            {{ solicitud.get_estado_display }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Acción -->
+                                <td class="columna-centrada">
+
+                                    <a
+                                        href="{% url 'atender_solicitud' solicitud.id %}"
+                                        class="boton-soporte"
+                                    >
+                                        Ver solicitud
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="6" class="columna-centrada">
+                                    Todavía no hay solicitudes de soporte.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

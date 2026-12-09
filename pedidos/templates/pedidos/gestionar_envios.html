@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Gestionar envíos - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+
+    <style>
+        .presentacion {
+            margin-bottom: 30px;
+        }
+
+        .seccion-envios {
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .seccion-envios h3 {
+            margin: 0 0 20px;
+            font-size: 19px;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-envios {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .tabla-envios th,
+        .tabla-envios td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5e5e5;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .tabla-envios th {
+            background: #f5f5f5;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tabla-envios td {
+            color: #444;
+        }
+
+        .estado-envio {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #f1f1f1;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .direccion {
+            min-width: 180px;
+            max-width: 280px;
+            overflow-wrap: anywhere;
+        }
+
+        .sin-envios {
+            padding: 30px;
+            text-align: center;
+            color: #777;
+        }
+
+        .acciones {
+            margin-top: 25px;
+        }
+
+        .boton-editar {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 4px;
+            background: #222;
+            color: #fff !important;
+            font-size: 12px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .boton-editar:hover {
+            background: #444;
+        }
+
+        @media (max-width: 700px) {
+            .seccion-envios {
+                padding: 15px;
+            }
+
+            .tabla-envios {
+                min-width: 1000px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+                <span>|</span>
+                <a href="{% url 'panel_administracion' %}">
+                    Administración
+                </a>
+                <span>|</span>
+                <a href="{% url 'gestionar_pedidos' %}">
+                    Pedidos
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="presentacion">
+            <h2>Gestión de envíos</h2>
+
+        </section>
+
+        <!-- Envíos -->
+        <section class="seccion-envios">
+
+            <h3>Envíos registrados</h3>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-envios">
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Dirección de entrega</th>
+                            <th>Estado</th>
+                            <th>Paquetería</th>
+                            <th>Número de seguimiento</th>
+                            <th>Fecha de envío</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for envio in envios %}
+
+                            <tr>
+                                <td>
+                                    <strong>
+                                        #{{ envio.pedido.id }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ envio.pedido.usuario.username }}
+                                </td>
+
+                                <td class="direccion">
+                                    {{ envio.direccion_entrega }}
+                                </td>
+
+                                <td>
+                                    <span class="estado-envio">
+                                        {{ envio.get_estado_display }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ envio.paqueteria|default:"Pendiente" }}
+                                </td>
+
+                                <td>
+                                    {{ envio.numero_seguimiento|default:"Sin asignar" }}
+                                </td>
+
+                                <td>
+                                    {% if envio.fecha_envio %}
+                                        {{ envio.fecha_envio|date:"d/m/Y H:i" }}
+                                    {% else %}
+                                        Pendiente
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'editar_envio' envio.id %}"
+                                       class="boton-editar">
+                                        Editar
+                                    </a>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="8" class="sin-envios">
+                                    Todavía no hay envíos registrados.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <div class="acciones">
+            <a href="{% url 'panel_administracion' %}"
+               class="boton-base">
+                Volver a administración
+            </a>
+        </div>
+
+    </main>
+{% endblock %}

@@ -1,0 +1,821 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}{{ titulo }} - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+    <link rel="stylesheet" href="{% static 'productos/panel_admin.css' %}">
+
+    <style>
+        .formulario-producto {
+            max-width: 700px;
+            padding: 30px;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .introduccion-formulario {
+            margin-bottom: 30px;
+        }
+
+        .introduccion-formulario h2 {
+            margin-bottom: 10px;
+        }
+
+        .introduccion-formulario p {
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .grupo-campo {
+            margin-bottom: 22px;
+        }
+
+        .grupo-campo label,
+        .titulo-selector {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .grupo-campo input:not([type="checkbox"]),
+        .grupo-campo select,
+        .grupo-campo textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            background: #ffffff;
+            color: #222222;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .grupo-campo input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #171717;
+        }
+
+        .grupo-campo .errorlist {
+            margin: 8px 0;
+            padding-left: 20px;
+            color: #a52a2a;
+            font-size: 13px;
+        }
+
+        .texto-ayuda {
+            display: block;
+            margin-top: 7px;
+            color: #777777;
+            font-size: 12px;
+        }
+
+        .acciones-formulario {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        /* Selector de discos */
+        .selector-discos {
+            padding: 15px;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .filtros-discos {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .acciones-discos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .boton-selector {
+            padding: 9px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            background: #ffffff;
+            color: #242424;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .boton-selector:hover {
+            background: #eeeeee;
+        }
+
+        .boton-seleccionar {
+            background: #171717;
+            border-color: #171717;
+            color: #ffffff;
+        }
+
+        .boton-seleccionar:hover {
+            background: #333333;
+        }
+
+        .resumen-seleccion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .contador-discos {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid #dddddd;
+            border-radius: 20px;
+            background: #eeeeee;
+            color: #333333;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .contador-resultados {
+            color: #777777;
+            font-size: 12px;
+        }
+
+        .lista-discos {
+            max-height: 300px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            background: #ffffff;
+        }
+
+        .grupo-campo .opcion-disco {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin: 0;
+            border-bottom: 1px solid #eeeeee;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .opcion-disco:last-child {
+            border-bottom: none;
+        }
+
+        .opcion-disco:hover {
+            background: #f4f4f4;
+        }
+
+        .opcion-disco.seleccionado {
+            background: #eeeeee;
+        }
+
+        .opcion-disco[hidden] {
+            display: none !important;
+        }
+
+        .opcion-disco input[type="checkbox"] {
+            flex-shrink: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .portada-selector {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            border: 1px solid #dddddd;
+        }
+
+        .sin-portada-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 4px;
+            background: #eeeeee;
+            color: #888888;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .informacion-disco {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .nombre-selector {
+            color: #171717;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .artista-selector {
+            color: #666666;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .genero-selector {
+            color: #888888;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .sin-resultados-discos {
+            padding: 20px 12px;
+            color: #777777;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .ayuda-seleccion {
+            margin: 12px 0 0;
+            color: #666666;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 650px) {
+            .formulario-producto {
+                padding: 20px;
+            }
+
+            .selector-discos {
+                padding: 10px;
+            }
+
+            .lista-discos {
+                max-height: 260px;
+            }
+
+            .opcion-disco {
+                gap: 8px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <header class="encabezado">
+
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'panel_administracion' %}">
+                    Administración
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'reporte_ventas' %}">
+                    Reportes
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion-formulario">
+
+            <h2>{{ titulo }}</h2>
+
+        </section>
+
+        <!-- Formulario -->
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="formulario-producto"
+        >
+
+            {% csrf_token %}
+
+            {{ formulario.non_field_errors }}
+
+            {% for campo in formulario %}
+
+                <div class="grupo-campo">
+
+                    {% if campo.name == 'productos_posibles' %}
+
+                        <span class="titulo-selector" id="titulo-discos">
+                            {{ campo.label }}
+                        </span>
+
+                        <div
+                            class="selector-discos"
+                            id="selector-discos"
+                            role="group"
+                            aria-labelledby="titulo-discos"
+                        >
+
+                            <!-- Filtros -->
+                            <div class="filtros-discos">
+
+                                <input
+                                    type="search"
+                                    id="buscar-disco"
+                                    placeholder="Buscar por título o artista..."
+                                    aria-label="Buscar disco o artista"
+                                    autocomplete="off"
+                                >
+
+                                <select
+                                    id="filtrar-genero"
+                                    aria-label="Filtrar por género"
+                                >
+
+                                    <option value="">
+                                        Todos los géneros
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Acciones -->
+                            <div class="acciones-discos">
+
+                                <button
+                                    type="button"
+                                    class="boton-selector boton-seleccionar"
+                                    id="seleccionar-visibles"
+                                >
+                                    Seleccionar visibles
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="boton-selector"
+                                    id="limpiar-seleccion"
+                                >
+                                    Limpiar selección
+                                </button>
+
+                            </div>
+
+                            <div
+                                class="resumen-seleccion"
+                                aria-live="polite"
+                            >
+
+                                <span
+                                    class="contador-discos"
+                                    id="contador-discos"
+                                >
+                                    0 discos seleccionados
+                                </span>
+
+                                <span
+                                    class="contador-resultados"
+                                    id="contador-resultados"
+                                ></span>
+
+                            </div>
+
+                            <!-- Discos -->
+                            <div
+                                class="lista-discos"
+                                id="lista-discos"
+                            >
+
+                                {% for opcion in campo %}
+
+                                    {% with producto=opcion.data.value.instance %}
+
+                                        <label
+                                            class="opcion-disco"
+                                            data-nombre="{{ opcion.choice_label }}"
+                                            data-artista="{{ producto.artista }}"
+                                            data-genero="{{ producto.genero }}"
+                                        >
+
+                                            {{ opcion.tag }}
+
+                                            {% if producto.imagen %}
+
+                                                <img
+                                                    src="{{ producto.imagen.url }}"
+                                                    alt="Portada de {{ producto.nombre }}"
+                                                    class="portada-selector"
+                                                    loading="lazy"
+                                                >
+
+                                            {% else %}
+
+                                                <span class="sin-portada-selector">
+                                                    Sin foto
+                                                </span>
+
+                                            {% endif %}
+
+                                            <span class="informacion-disco">
+
+                                                <strong class="nombre-selector">
+                                                    {{ opcion.choice_label }}
+                                                </strong>
+
+                                                <span class="artista-selector">
+                                                    {{ producto.artista }}
+                                                </span>
+
+                                                <span class="genero-selector">
+                                                    {{ producto.genero }}
+                                                </span>
+
+                                            </span>
+
+                                        </label>
+
+                                    {% endwith %}
+
+                                {% endfor %}
+
+                                <div
+                                    class="sin-resultados-discos"
+                                    id="sin-resultados-discos"
+                                    hidden
+                                >
+                                    No se encontraron discos.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <label for="{{ campo.id_for_label }}">
+                            {{ campo.label }}
+                        </label>
+
+                        {{ campo }}
+
+                    {% endif %}
+
+                    {% if campo.help_text %}
+
+                        <span class="texto-ayuda">
+                            {{ campo.help_text }}
+                        </span>
+
+                    {% endif %}
+
+                    {{ campo.errors }}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="acciones-formulario">
+
+                <button type="submit" class="boton-admin">
+                    {{ texto_boton }}
+                </button>
+
+                <a
+                    href="{% url 'panel_administracion' %}"
+                    class="boton-admin"
+                >
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const selector = document.getElementById(
+                'selector-discos'
+            );
+
+            if (!selector) {
+                return;
+            }
+
+            const buscador = document.getElementById(
+                'buscar-disco'
+            );
+
+            const filtroGenero = document.getElementById(
+                'filtrar-genero'
+            );
+
+            const seleccionarVisibles = document.getElementById(
+                'seleccionar-visibles'
+            );
+
+            const limpiarSeleccion = document.getElementById(
+                'limpiar-seleccion'
+            );
+
+            const contadorDiscos = document.getElementById(
+                'contador-discos'
+            );
+
+            const contadorResultados = document.getElementById(
+                'contador-resultados'
+            );
+
+            const sinResultados = document.getElementById(
+                'sin-resultados-discos'
+            );
+
+            const lista = document.getElementById(
+                'lista-discos'
+            );
+
+            const opciones = Array.from(
+                selector.querySelectorAll('.opcion-disco')
+            );
+
+            const casillas = opciones.map(function (opcion) {
+
+                return opcion.querySelector(
+                    'input[type="checkbox"]'
+                );
+
+            });
+
+            // Normalizar texto
+            function normalizar(texto) {
+
+                return texto
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .trim();
+
+            }
+
+            // Ordenar discos
+            opciones.sort(function (a, b) {
+
+                return a.dataset.nombre.localeCompare(
+                    b.dataset.nombre,
+                    'es'
+                );
+
+            });
+
+            opciones.forEach(function (opcion) {
+
+                lista.insertBefore(opcion, sinResultados);
+
+            });
+
+            // Obtener géneros
+            const generos = new Map();
+
+            opciones.forEach(function (opcion) {
+
+                const genero = opcion.dataset.genero.trim();
+
+                if (genero) {
+
+                    const clave = normalizar(genero);
+
+                    if (!generos.has(clave)) {
+
+                        generos.set(clave, genero);
+
+                    }
+
+                }
+
+            });
+
+            const generosOrdenados = Array.from(
+                generos.entries()
+            ).sort(function (a, b) {
+
+                return a[1].localeCompare(b[1], 'es');
+
+            });
+
+            generosOrdenados.forEach(function (genero) {
+
+                const opcion = document.createElement('option');
+
+                opcion.value = genero[0];
+                opcion.textContent = genero[1];
+
+                filtroGenero.appendChild(opcion);
+
+            });
+
+            // Actualizar selección
+            function actualizarContador() {
+
+                let seleccionados = 0;
+
+                opciones.forEach(function (opcion) {
+
+                    const casilla = opcion.querySelector(
+                        'input[type="checkbox"]'
+                    );
+
+                    if (casilla.checked) {
+
+                        seleccionados++;
+
+                    }
+
+                    opcion.classList.toggle(
+                        'seleccionado',
+                        casilla.checked
+                    );
+
+                });
+
+                contadorDiscos.textContent =
+                    seleccionados === 1
+                    ? '1 disco seleccionado'
+                    : seleccionados + ' discos seleccionados';
+
+            }
+
+            // Filtrar discos
+            function filtrarDiscos() {
+
+                const busqueda = normalizar(
+                    buscador.value
+                );
+
+                const genero = filtroGenero.value;
+
+                let visibles = 0;
+
+                opciones.forEach(function (opcion) {
+
+                    const nombre = normalizar(
+                        opcion.dataset.nombre
+                    );
+
+                    const artista = normalizar(
+                        opcion.dataset.artista
+                    );
+
+                    const generoDisco = normalizar(
+                        opcion.dataset.genero
+                    );
+
+                    const coincideBusqueda =
+                        nombre.includes(busqueda) ||
+                        artista.includes(busqueda);
+
+                    const coincideGenero =
+                        genero === '' ||
+                        generoDisco === genero;
+
+                    const mostrar =
+                        coincideBusqueda && coincideGenero;
+
+                    opcion.hidden = !mostrar;
+
+                    if (mostrar) {
+
+                        visibles++;
+
+                    }
+
+                });
+
+                contadorResultados.textContent =
+                    visibles + ' de ' + opciones.length + ' discos';
+
+                sinResultados.hidden = visibles !== 0;
+
+                seleccionarVisibles.disabled = visibles === 0;
+
+                lista.scrollTop = 0;
+
+            }
+
+            // Seleccionar resultados
+            seleccionarVisibles.addEventListener(
+                'click',
+                function () {
+
+                    opciones.forEach(function (opcion) {
+
+                        if (!opcion.hidden) {
+
+                            const casilla = opcion.querySelector(
+                                'input[type="checkbox"]'
+                            );
+
+                            casilla.checked = true;
+
+                        }
+
+                    });
+
+                    actualizarContador();
+
+                }
+            );
+
+            // Limpiar selección
+            limpiarSeleccion.addEventListener(
+                'click',
+                function () {
+
+                    casillas.forEach(function (casilla) {
+
+                        casilla.checked = false;
+
+                    });
+
+                    actualizarContador();
+
+                }
+            );
+
+            // Eventos
+            casillas.forEach(function (casilla) {
+
+                casilla.addEventListener(
+                    'change',
+                    actualizarContador
+                );
+
+            });
+
+            buscador.addEventListener(
+                'input',
+                filtrarDiscos
+            );
+
+            buscador.addEventListener(
+                'keydown',
+                function (evento) {
+
+                    if (evento.key === 'Enter') {
+
+                        evento.preventDefault();
+
+                    }
+
+                }
+            );
+
+            filtroGenero.addEventListener(
+                'change',
+                filtrarDiscos
+            );
+
+            actualizarContador();
+
+            filtrarDiscos();
+
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,613 @@
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #242424;
+}
+
+/* Menú */
+
+.encabezado {
+    background-color: #f7f7f7;
+    border: 1px solid #cccccc;
+}
+
+.barra-superior {
+    max-width: 1280px;
+    min-height: 87px;
+    margin: auto;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.barra-superior h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navegacion a {
+    color: #242424;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.navegacion a:hover {
+    text-decoration: underline;
+}
+
+/* Contenido */
+
+.contenedor {
+    max-width: 1280px;
+    margin: 35px auto 130px;
+    min-height: 580px;
+}
+
+.presentacion h2 {
+    font-size: 32px;
+    margin: 0 0 14px;
+}
+
+.presentacion p {
+    font-size: 16px;
+    margin: 0 0 18px;
+}
+
+/* Tabla */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #bdbdbd;
+}
+
+.tabla-carrito thead {
+    background-color: #eeeeee;
+}
+
+.tabla-carrito th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 16px;
+    border-bottom: 1px solid #bdbdbd;
+}
+
+.tabla-carrito td {
+    padding: 22px 16px;
+    border-bottom: 1px solid #bdbdbd;
+    font-size: 16px;
+    vertical-align: middle;
+}
+
+.tabla-carrito th:first-child,
+.tabla-carrito td:first-child {
+    width: 33%;
+}
+
+.tabla-carrito th:nth-child(2),
+.tabla-carrito td:nth-child(2) {
+    width: 19%;
+}
+
+.tabla-carrito th:nth-child(3),
+.tabla-carrito td:nth-child(3) {
+    width: 19%;
+}
+
+.tabla-carrito th:nth-child(4),
+.tabla-carrito td:nth-child(4) {
+    width: 16%;
+}
+
+.tabla-carrito th:nth-child(5),
+.tabla-carrito td:nth-child(5) {
+    width: 13%;
+}
+
+.tabla-carrito form {
+    margin: 0;
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #555555;
+}
+
+/* Discos */
+
+.producto-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.portada-disco {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.sin-imagen {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    color: #666666;
+    font-size: 11px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.datos-disco {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.datos-disco strong {
+    font-size: 17px;
+}
+
+.artista {
+    font-size: 14px;
+    color: #555555;
+}
+
+/* Cantidad */
+
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.boton-cantidad {
+    width: 52px;
+    height: 44px;
+    background-color: #e6e6e6;
+    border: 1px solid #777777;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.numero-cantidad {
+    min-width: 16px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Promociones */
+
+.precios-producto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.precio-original {
+    display: block;
+    color: #888888;
+    text-decoration: line-through;
+    font-size: 13px;
+}
+
+.precio-oferta {
+    display: block;
+    color: #1f7a3d;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.descuento {
+    display: inline-block;
+    background-color: #e8f7ec;
+    color: #1f7a3d;
+    border: 1px solid #b7e4c7;
+    border-radius: 12px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.precio-normal {
+    font-size: 17px;
+    font-weight: bold;
+    color: #242424;
+}
+
+.subtotal {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Eliminar */
+
+.boton-eliminar {
+    min-width: 112px;
+    height: 44px;
+    padding: 0 15px;
+    background-color: #e6e6e6;
+    border: 1px solid #777777;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Resumen */
+
+.resumen-compra {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #bdbdbd;
+}
+
+.resumen-compra h3 {
+    font-size: 24px;
+    margin: 0 0 24px;
+}
+
+.total-precio {
+    color: #1f7a3d;
+}
+
+/* Envío */
+
+.datos-envio {
+    margin-bottom: 20px;
+}
+
+.datos-envio h4 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.datos-envio label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.datos-envio textarea,
+.datos-envio input {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+    background-color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+.datos-envio textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.datos-envio p {
+    margin: 0 0 14px;
+}
+
+/* Botones */
+
+.boton-confirmar {
+    min-width: 190px;
+    height: 44px;
+    padding: 0 16px;
+    background-color: #e6e6e6;
+    border: 1px solid #777777;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton-cantidad:hover,
+.boton-eliminar:hover,
+.boton-confirmar:hover {
+    background-color: #d4d4d4;
+}
+
+.seguir-comprando {
+    display: block;
+    width: fit-content;
+    margin-top: 24px;
+    color: #242424;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.seguir-comprando:hover {
+    text-decoration: underline;
+}
+
+/* Pie de página */
+
+.pie-pagina {
+    height: 55px;
+    background-color: #f7f7f7;
+    border: 1px solid #cccccc;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 1350px) {
+    .barra-superior,
+    .contenedor {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+@media (max-width: 850px) {
+    .barra-superior {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navegacion {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .tabla-carrito {
+        min-width: 950px;
+    }
+
+    .presentacion h2 {
+        font-size: 26px;
+    }
+
+    .resumen-compra {
+        padding: 18px;
+    }
+
+    .resumen-compra h3 {
+        font-size: 21px;
+    }
+}
+
+/* Imagen del carrito */
+
+.tabla-carrito .producto-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tabla-carrito .portada-disco {
+    display: block;
+    width: 75px;
+    height: 75px;
+    max-width: 75px;
+    max-height: 75px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.tabla-carrito .datos-disco {
+    min-width: 0;
+}
+
+.tabla-carrito .datos-disco strong {
+    font-size: 17px;
+}
+
+/* Logo MYC Records */
+
+.barra-superior h1 {
+    margin: 0;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1;
+}
+
+.marca-nombre {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #242424;
+}
+
+.marca-subtitulo {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #666666;
+    padding-left: 2px;
+}
+/* Mensajes */
+.mensajes-sistema {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mensaje {
+    padding: 14px 18px;
+    border: 1px solid;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.mensaje-success {
+    background-color: #e8f7ec;
+    border-color: #b7e4c7;
+    color: #1f7a3d;
+}
+
+.mensaje-warning {
+    background-color: #fff5df;
+    border-color: #f0cf87;
+    color: #825500;
+}
+
+.mensaje-error {
+    background-color: #fdeaea;
+    border-color: #edb5b5;
+    color: #a52a2a;
+}
+
+/* Métodos de pago */
+
+.seccion-pago {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #dddddd;
+}
+
+.seccion-pago h4 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.seccion-pago > p {
+    color: #555555;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.opciones-pago {
+    margin-bottom: 22px;
+}
+
+.opciones-pago > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opciones-pago label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.opciones-pago input {
+    accent-color: #303030;
+}
+
+.campos-metodo-pago {
+    border: 1px solid #dddddd;
+    background-color: #fafafa;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.campos-metodo-pago[hidden] {
+    display: none;
+}
+
+.campo-pago {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.campo-pago label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo-pago input,
+.campo-pago textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #aaaaaa;
+    background-color: #ffffff;
+    color: #242424;
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: 3px;
+}
+
+.campo-pago input:focus,
+.campo-pago textarea:focus {
+    outline: 2px solid #999999;
+    outline-offset: 1px;
+}
+
+.fila-pago {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.aviso-pago {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+.datos-prueba {
+    background-color: #f0f0f0;
+    border: 1px solid #dddddd;
+    padding: 14px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.datos-prueba p {
+    margin: 8px 0 0;
+}
+
+.confirmacion-pago {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #dddddd;
+}
+
+.confirmacion-pago p {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.confirmacion-pago strong {
+    color: #242424;
+}
+
+@media (max-width: 600px) {
+    .fila-pago {
+        grid-template-columns: 1fr;
+    }
+
+    .campos-metodo-pago {
+        padding: 15px;
+    }
+}

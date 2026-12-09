@@ -1,0 +1,799 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Detalle del pedido - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+    <link rel="stylesheet" href="{% static 'pedidos/estilos.css' %}">
+
+    <style>
+        /* Encabezado */
+        body .encabezado {
+            width: 100%;
+            background: #f7f7f7;
+            border: 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        body .encabezado .barra-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1280px;
+            min-height: 87px;
+            margin: 0 auto;
+            padding: 18px 0;
+            gap: 24px;
+        }
+
+        body .encabezado .marca {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-nombre {
+            display: block;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 26px !important;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-subtitulo {
+            display: block;
+            margin-top: 4px;
+            padding-left: 2px;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-size: 11px !important;
+            font-weight: 600;
+            letter-spacing: 5px;
+            line-height: 1.2;
+        }
+
+        body .encabezado .navegacion {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        body .encabezado .navegacion a,
+        body .encabezado .navegacion span {
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+        }
+
+        /* Contenido principal */
+        body .contenedor {
+            width: 90%;
+            max-width: 1280px;
+            min-height: 650px;
+            margin: 35px auto 80px;
+            padding-bottom: 45px;
+        }
+
+        body .presentacion {
+            margin-bottom: 30px;
+        }
+
+        body .presentacion h2 {
+            margin: 0 0 12px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 28px !important;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        body .presentacion p {
+            margin: 0;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Secciones */
+        .seccion-detalle {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            margin-bottom: 25px;
+            padding: 24px;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+        .seccion-detalle h3 {
+            margin: 0 0 18px;
+            color: #242424;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .seccion-detalle h4 {
+            margin: 0 0 12px;
+            color: #242424;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Información general */
+        .datos-detalle {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .datos-detalle p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .datos-detalle strong {
+            color: #242424;
+        }
+
+        /* Artículos */
+        .lista-detalles {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .producto-pedido {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #ededed;
+        }
+
+        .producto-pedido:first-child {
+            padding-top: 0;
+        }
+
+        .producto-pedido .portada-disco {
+            display: block;
+            width: 75px !important;
+            height: 75px !important;
+            max-width: 75px !important;
+            max-height: 75px !important;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .producto-pedido .sin-imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: 75px;
+            height: 75px;
+            min-width: 75px;
+            padding: 6px;
+            border-radius: 4px;
+            background: #f1f1f1;
+            color: #777;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .informacion-disco {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .informacion-disco strong {
+            display: block;
+            color: #111;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .informacion-disco span {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .informacion-disco .artista {
+            color: #777;
+            font-size: 12px;
+        }
+
+        /* Cajas misteriosas */
+        .contenido-sorpresa {
+            margin: 15px 0 25px;
+            padding: 18px;
+            border: 1px solid #e5e5e5;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+
+        .contenido-sorpresa h4 {
+            margin: 0 0 14px;
+            font-size: 15px;
+        }
+
+        .disco-sorpresa {
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .disco-sorpresa:last-child {
+            margin-bottom: 0;
+        }
+
+        .disco-sorpresa strong {
+            color: #242424;
+        }
+
+        /* Total */
+        .total-detalle {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 5px 0;
+        }
+
+        .total-detalle strong {
+            color: #111;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Pago */
+        .comprobante-pago {
+            background: #fafafa;
+        }
+
+        /* Envío */
+        .datos-envio {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .datos-envio p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .datos-envio strong {
+            color: #242424;
+        }
+
+        /* Mensajes */
+        .mensajes-sistema {
+            margin-bottom: 22px;
+        }
+
+        .mensaje {
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border: 1px solid #dedede;
+            border-radius: 5px;
+            background: #fafafa;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .mensaje-success {
+            border-color: #d5e5d8;
+            background: #f2f8f3;
+            color: #35663e;
+        }
+
+        .mensaje-error {
+            border-color: #ebd5d5;
+            background: #fcf3f3;
+            color: #8c3535;
+        }
+
+        /* Botones */
+        .acciones-detalle {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .boton-detalle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-height: 36px;
+            padding: 9px 15px;
+            border: 1px solid #111;
+            border-radius: 4px;
+            background: #111;
+            color: #fff !important;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .boton-detalle:hover {
+            background: #333;
+            color: #fff !important;
+        }
+
+        @media (max-width: 700px) {
+            body .encabezado .barra-superior {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            body .encabezado .navegacion {
+                justify-content: flex-start;
+            }
+
+            .seccion-detalle {
+                padding: 17px;
+            }
+
+            .producto-pedido {
+                gap: 12px;
+            }
+
+            .total-detalle {
+                justify-content: flex-start;
+            }
+
+            .total-detalle strong {
+                font-size: 18px;
+            }
+
+            .acciones-detalle {
+                align-items: flex-start;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'ver_carrito' %}">
+                    Carrito
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'historial_pedidos' %}">
+                    Pedidos
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'crear_solicitud' %}">
+                    Soporte
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Mensajes -->
+        {% if messages %}
+
+            <section class="mensajes-sistema" aria-live="polite">
+
+                {% for message in messages %}
+
+                    <div class="mensaje mensaje-{{ message.tags }}"
+                         role="alert">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>
+                Detalle del pedido #{{ pedido.id }}
+            </h2>
+
+        </section>
+
+        <!-- Información del pedido -->
+        <section class="seccion-detalle">
+
+            <h3>Información del pedido</h3>
+
+            <div class="datos-detalle">
+
+                <p>
+                    <strong>Número:</strong>
+                    #{{ pedido.id }}
+                </p>
+
+                <p>
+                    <strong>Cliente:</strong>
+                    {{ pedido.usuario.username }}
+                </p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    {{ pedido.fecha_pedido|date:"d/m/Y H:i" }}
+                </p>
+
+                <p>
+                    <strong>Estado del pedido:</strong>
+                    {{ pedido.get_estado_display }}
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Álbumes comprados -->
+        {% if detalles %}
+
+            <section class="seccion-detalle">
+
+                <h3>Álbumes comprados</h3>
+
+                <div class="lista-detalles">
+
+                    {% for detalle in detalles %}
+
+                        <div class="producto-pedido">
+
+                            {% if detalle.producto.imagen %}
+
+                                <img
+                                    src="{{ detalle.producto.imagen.url }}"
+                                    alt="Portada de {{ detalle.producto.nombre }}"
+                                    class="portada-disco"
+                                    width="75"
+                                    height="75"
+                                >
+
+                            {% else %}
+
+                                <div class="sin-imagen">
+                                    Sin imagen
+                                </div>
+
+                            {% endif %}
+
+                            <div class="informacion-disco">
+
+                                <strong>
+                                    {{ detalle.producto.nombre }}
+                                </strong>
+
+                                <span class="artista">
+                                    {{ detalle.producto.artista }}
+                                </span>
+
+                                <span>
+                                    Cantidad:
+                                    {{ detalle.cantidad }}
+                                </span>
+
+                                <span>
+                                    Precio unitario:
+                                    ${{ detalle.precio_unitario|floatformat:2 }} MXN
+                                </span>
+
+                                <span>
+                                    Subtotal:
+                                    ${{ detalle.subtotal|floatformat:2 }} MXN
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- Cajas misteriosas -->
+        {% if cajas_compradas %}
+
+            <section class="seccion-detalle">
+
+                <h3>Cajas misteriosas compradas</h3>
+
+                <div class="lista-detalles">
+
+                    {% for detalle_caja in cajas_compradas %}
+
+                        <div class="producto-pedido">
+
+                            {% if detalle_caja.caja_misteriosa.imagen %}
+
+                                <img
+                                    src="{{ detalle_caja.caja_misteriosa.imagen.url }}"
+                                    alt="Imagen de {{ detalle_caja.caja_misteriosa.nombre }}"
+                                    class="portada-disco"
+                                    width="75"
+                                    height="75"
+                                >
+
+                            {% else %}
+
+                                <div class="sin-imagen">
+                                    Sin imagen
+                                </div>
+
+                            {% endif %}
+
+                            <div class="informacion-disco">
+
+                                <strong>
+                                    {{ detalle_caja.caja_misteriosa.nombre }}
+                                </strong>
+
+                                <span class="artista">
+                                    Género:
+                                    {{ detalle_caja.caja_misteriosa.genero }}
+                                </span>
+
+                                <span>
+                                    Cantidad:
+                                    {{ detalle_caja.cantidad }}
+                                </span>
+
+                                <span>
+                                    Precio unitario:
+                                    ${{ detalle_caja.precio_unitario|floatformat:2 }} MXN
+                                </span>
+
+                                <span>
+                                    Subtotal:
+                                    ${{ detalle_caja.subtotal|floatformat:2 }} MXN
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Discos sorpresa -->
+                        <div class="contenido-sorpresa">
+
+                            <h4>Contenido de las cajas</h4>
+
+                            {% for disco in detalle_caja.discos_sorpresa.all %}
+
+                                <div class="disco-sorpresa">
+
+                                    <strong>
+                                        Caja {{ disco.numero_caja }}:
+                                    </strong>
+
+                                    {{ disco.producto.nombre }}
+                                    — {{ disco.producto.artista }}
+
+                                </div>
+
+                            {% empty %}
+
+                                <p class="disco-sorpresa">
+                                    No hay discos sorpresa registrados.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- Total -->
+        <section class="seccion-detalle">
+
+            <div class="total-detalle">
+
+                <strong>
+                    Total de compra:
+                    ${{ pedido.total|floatformat:2 }} MXN
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- Información del pago -->
+        <section class="seccion-detalle comprobante-pago">
+
+            <h3>Información del pago</h3>
+
+            {% if pago %}
+
+                <div class="datos-detalle">
+
+                    <p>
+                        <strong>Método de pago:</strong>
+                        {{ pago.get_metodo_pago_display }}
+                    </p>
+
+                    <p>
+                        <strong>Estado del pago:</strong>
+
+                        {% if pago.estado == 'aprobado_prueba' %}
+                            Aprobado
+                        {% else %}
+                            {{ pago.get_estado_display }}
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+                        <strong>Monto registrado:</strong>
+                        ${{ pago.monto|floatformat:2 }} MXN
+                    </p>
+
+                    <p>
+                        <strong>Fecha de registro:</strong>
+                        {{ pago.fecha_registro|date:"d/m/Y H:i" }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    Este pedido no tiene información
+                    de pago registrada.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Información del envío -->
+        <section class="seccion-detalle">
+
+            <h3>Información del envío</h3>
+
+            {% if envio %}
+
+                <div class="datos-envio">
+
+                    <p>
+                        <strong>Dirección de entrega:</strong>
+                        {{ envio.direccion_entrega }}
+                    </p>
+
+                    <p>
+                        <strong>Estado del envío:</strong>
+                        {{ envio.get_estado_display }}
+                    </p>
+
+                    <p>
+                        <strong>Paquetería:</strong>
+                        {{ envio.paqueteria|default:"Por asignar" }}
+                    </p>
+
+                    <p>
+                        <strong>Número de seguimiento:</strong>
+                        {{ envio.numero_seguimiento|default:"Por asignar" }}
+                    </p>
+
+                    <p>
+                        <strong>Fecha de envío:</strong>
+
+                        {% if envio.fecha_envio %}
+
+                            {{ envio.fecha_envio|date:"d/m/Y H:i" }}
+
+                        {% else %}
+
+                            Aún no enviado
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    Este pedido no tiene información
+                    de envío registrada.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Regresar -->
+        <div class="acciones-detalle">
+
+            <a href="{% url 'historial_pedidos' %}"
+               class="boton-detalle">
+
+                Ver mis pedidos
+
+            </a>
+
+            <a href="{% url 'lista_productos' %}"
+               class="boton-detalle">
+
+                Volver al catálogo
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

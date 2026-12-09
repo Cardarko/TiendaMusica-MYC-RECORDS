@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Editar rol - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+
+    <style>
+        .contenedor-rol {
+            width: 90%;
+            max-width: 650px;
+            margin: 40px auto 80px;
+        }
+
+        .presentacion {
+            margin-bottom: 30px;
+        }
+
+        .presentacion h2 {
+            margin-bottom: 10px;
+        }
+
+        .presentacion p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .formulario-rol {
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .datos-usuario {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .datos-usuario p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .grupo-campo {
+            margin-bottom: 25px;
+        }
+
+        .grupo-campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .grupo-campo select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            font: inherit;
+        }
+
+        .errorlist {
+            color: #a52a2a;
+            font-size: 13px;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .boton-rol {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            background: #222;
+            color: #fff !important;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .boton-secundario {
+            background: #666;
+        }
+
+        @media (max-width: 600px) {
+            .formulario-rol {
+                padding: 20px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+                <span>|</span>
+                <a href="{% url 'panel_administracion' %}">
+                    Administración
+                </a>
+                <span>|</span>
+                <a href="{% url 'gestionar_usuarios' %}">
+                    Usuarios
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor-rol">
+
+        <section class="presentacion">
+            <h2>Editar rol de usuario</h2>
+
+        </section>
+
+        <!-- Formulario de rol -->
+        <form method="POST" class="formulario-rol">
+
+            {% csrf_token %}
+
+            <div class="datos-usuario">
+                <p>
+                    <strong>Usuario:</strong>
+                    {{ cuenta.username }}
+                </p>
+
+                <p>
+                    <strong>Correo:</strong>
+                    {{ cuenta.email|default:"No registrado" }}
+                </p>
+            </div>
+
+            {{ formulario.non_field_errors }}
+
+            {% for campo in formulario %}
+
+                <div class="grupo-campo">
+                    <label for="{{ campo.id_for_label }}">
+                        {{ campo.label }}
+                    </label>
+
+                    {{ campo }}
+                    {{ campo.errors }}
+                </div>
+
+            {% endfor %}
+
+            <div class="acciones">
+
+                <button type="submit" class="boton-rol">
+                    Guardar cambios
+                </button>
+
+                <a href="{% url 'gestionar_usuarios' %}"
+                   class="boton-rol boton-secundario">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+{% endblock %}

@@ -1,0 +1,600 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Registro - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+
+    <!-- Estilos de usuarios -->
+    <link rel="stylesheet" href="{% static 'usuarios/estilos.css' %}">
+
+    <style>
+        /* Encabezado */
+        body .encabezado {
+            width: 100%;
+            background: #f7f7f7;
+            border: 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        body .encabezado .barra-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1280px;
+            min-height: 87px;
+            margin: 0 auto;
+            padding: 18px 0;
+            gap: 24px;
+        }
+
+        body .encabezado .marca {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-nombre {
+            display: block;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 26px !important;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-subtitulo {
+            display: block;
+            margin-top: 4px;
+            padding-left: 2px;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-size: 11px !important;
+            font-weight: 600;
+            letter-spacing: 5px;
+            line-height: 1.2;
+        }
+
+        body .encabezado .navegacion {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        body .encabezado .navegacion a,
+        body .encabezado .navegacion span {
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+        }
+
+        /* Contenido */
+        body .contenedor {
+            box-sizing: border-box;
+            width: 90%;
+            max-width: 1280px;
+            min-height: 650px;
+            margin: 35px auto 80px;
+            padding-bottom: 45px;
+        }
+
+        /* Título centrado */
+        body .contenedor > .presentacion {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 510px;
+            margin: 0 auto 28px !important;
+            text-align: center;
+        }
+
+        body .contenedor > .presentacion h2 {
+            margin: 0 0 12px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 28px !important;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        body .contenedor > .presentacion p {
+            margin: 0;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Tarjeta centrada */
+        body .contenedor > .tarjeta-registro {
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            max-width: 510px;
+            min-width: 0;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding: 30px;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+        body .tarjeta-registro h3 {
+            margin: 0 0 24px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Formulario */
+        body .tarjeta-registro form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        body .tarjeta-registro .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 0;
+            text-align: left;
+        }
+
+        body .tarjeta-registro .campo label {
+            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        body .tarjeta-registro .campo input,
+        body .tarjeta-registro .campo select,
+        body .tarjeta-registro .campo textarea {
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-height: 43px;
+            margin: 0;
+            padding: 11px 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            outline: none;
+        }
+
+        body .tarjeta-registro .campo input:focus,
+        body .tarjeta-registro .campo select:focus,
+        body .tarjeta-registro .campo textarea:focus {
+            border-color: #555;
+        }
+
+        /* Contraseñas */
+        body .contenedor-contrasena {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        body .contenedor-contrasena input {
+            width: 100%;
+            padding-right: 54px !important;
+        }
+
+        /* Mostrar y ocultar contraseñas */
+        body .contenedor-contrasena .boton-ver-contrasena {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            padding: 0;
+
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            color: #555;
+
+            cursor: pointer;
+        }
+
+        body .contenedor-contrasena .boton-ver-contrasena:hover {
+            background: #f0f0f0;
+            color: #111;
+        }
+
+        body .contenedor-contrasena .boton-ver-contrasena:focus-visible {
+            outline: 2px solid #555;
+            outline-offset: 2px;
+        }
+
+        body .contenedor-contrasena .boton-ver-contrasena svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* Ayuda de contraseña */
+        body .tarjeta-registro .ayuda {
+            margin: 2px 0 0;
+            color: #777;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Errores */
+        body .tarjeta-registro .error {
+            margin: 0;
+            padding: 10px 12px;
+            border: 1px solid #ebd5d5;
+            border-radius: 4px;
+            background: #fcf3f3;
+            color: #8c3535;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        body .tarjeta-registro .errorlist {
+            margin: 0;
+            padding: 10px 12px 10px 30px;
+            border: 1px solid #ebd5d5;
+            border-radius: 4px;
+            background: #fcf3f3;
+            color: #8c3535;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Botón Registrarse */
+        body .tarjeta-registro .boton-registro {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+
+            box-sizing: border-box;
+            width: auto;
+            min-width: 155px;
+            min-height: 42px;
+            margin: 0;
+            padding: 10px 20px;
+
+            border: 1px solid #171717;
+            border-radius: 5px;
+            background: #171717;
+            color: #fff;
+
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.3;
+            text-align: center;
+
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        body .tarjeta-registro .boton-registro:hover {
+            border-color: #363636;
+            background: #363636;
+            color: #fff;
+        }
+
+        body .tarjeta-registro .boton-registro:focus-visible {
+            outline: 2px solid #171717;
+            outline-offset: 3px;
+        }
+
+        /* Enlaces */
+        body .tarjeta-registro .enlaces-registro {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e5e5;
+            text-align: left;
+        }
+
+        body .tarjeta-registro .enlaces-registro p {
+            margin: 0 0 12px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        body .tarjeta-registro .enlaces-registro a {
+            color: #242424;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        body .tarjeta-registro .enlaces-registro a:hover {
+            color: #666;
+        }
+
+        /* Pantallas pequeñas */
+        @media (max-width: 700px) {
+            body .encabezado .barra-superior {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            body .encabezado .navegacion {
+                justify-content: flex-start;
+            }
+
+            body .contenedor > .tarjeta-registro {
+                padding: 20px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'ver_carrito' %}">
+                    Carrito
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'historial_pedidos' %}">
+                    Pedidos
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'crear_solicitud' %}">
+                    Soporte
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>Crear una cuenta</h2>
+
+        </section>
+
+        <!-- Registro -->
+        <section class="tarjeta-registro">
+
+            <h3>Registro de usuario</h3>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for campo in form %}
+
+                    <div class="campo">
+
+                        <label for="{{ campo.id_for_label }}">
+
+                            {% if campo.name == 'username' %}
+                                Nombre de usuario
+
+                            {% elif campo.name == 'password1' %}
+                                Contraseña
+
+                            {% elif campo.name == 'password2' %}
+                                Confirmar contraseña
+
+                            {% else %}
+                                {{ campo.label }}
+
+                            {% endif %}
+
+                        </label>
+
+                        {% if campo.name == 'password1' or campo.name == 'password2' %}
+
+                            <!-- Contraseña -->
+                            <div class="contenedor-contrasena">
+
+                                {{ campo }}
+
+                                <button
+                                    type="button"
+                                    class="boton-ver-contrasena"
+                                    data-campo="{{ campo.id_for_label }}"
+                                    aria-label="Mostrar contraseña"
+                                    aria-pressed="false"
+                                    title="Mostrar contraseña"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="21"
+                                        height="21"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"
+                                        />
+
+                                        <circle cx="12" cy="12" r="3"/>
+
+                                        <path
+                                            class="linea-ocultar"
+                                            d="M3 3l18 18"
+                                            style="display:none;"
+                                        />
+                                    </svg>
+
+                                </button>
+
+                            </div>
+
+                        {% else %}
+
+                            {{ campo }}
+
+                        {% endif %}
+
+                        {% if campo.name == 'password1' %}
+
+                            <p class="ayuda">
+                                Utiliza una contraseña segura de al menos
+                                8 caracteres.
+                            </p>
+
+                        {% endif %}
+
+                        {% for error in campo.errors %}
+
+                            <p class="error">
+                                {{ error }}
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <!-- Registrarse -->
+                <button
+                    type="submit"
+                    class="boton-registro"
+                >
+                    Registrarse
+                </button>
+
+            </form>
+
+            <!-- Enlaces -->
+            <div class="enlaces-registro">
+
+                <p>
+                    ¿Ya tienes una cuenta?
+
+                    <a href="{% url 'login' %}">
+                        Iniciar sesión
+                    </a>
+                </p>
+
+                <a href="{% url 'lista_productos' %}">
+                    Volver al catálogo
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+
+    <!-- Mostrar u ocultar contraseñas -->
+    <script>
+        const botonesContrasena = document.querySelectorAll(
+            '.boton-ver-contrasena'
+        );
+
+        botonesContrasena.forEach(function (boton) {
+
+            boton.addEventListener('click', function () {
+
+                const idCampo = boton.dataset.campo;
+
+                const campo = document.getElementById(idCampo);
+
+                if (!campo) {
+                    return;
+                }
+
+                const visible = campo.type === 'text';
+
+                campo.type = visible ? 'password' : 'text';
+
+                const linea = boton.querySelector(
+                    '.linea-ocultar'
+                );
+
+                if (linea) {
+                    linea.style.display = visible
+                        ? 'none'
+                        : 'block';
+                }
+
+                boton.setAttribute(
+                    'aria-label',
+                    visible
+                        ? 'Mostrar contraseña'
+                        : 'Ocultar contraseña'
+                );
+
+                boton.setAttribute(
+                    'aria-pressed',
+                    String(!visible)
+                );
+
+                boton.title = visible
+                    ? 'Mostrar contraseña'
+                    : 'Ocultar contraseña';
+
+            });
+
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,868 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Mi carrito - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <!-- Estilos generales -->
+    <link
+        rel="stylesheet"
+        href="{% static 'productos/base.css' %}"
+    >
+
+    <!-- Estilos del carrito -->
+    <link
+        rel="stylesheet"
+        href="{% static 'carrito/estilos.css' %}"
+    >
+
+    <style>
+        /* Encabezado compartido */
+        body .encabezado {
+            width: 100%;
+            background: #f7f7f7;
+            border: 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        body .encabezado .barra-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1280px;
+            min-height: 87px;
+            margin: 0 auto;
+            padding: 18px 0;
+            gap: 24px;
+        }
+
+        body .encabezado .marca {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-nombre {
+            display: block;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 26px !important;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-subtitulo {
+            display: block;
+            margin-top: 4px;
+            padding-left: 2px;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-size: 11px !important;
+            font-weight: 600;
+            letter-spacing: 5px;
+            line-height: 1.2;
+        }
+
+        body .encabezado .navegacion {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        body .encabezado .navegacion a,
+        body .encabezado .navegacion span {
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+        }
+
+        /* Estructura principal */
+        body .contenedor {
+            width: 90%;
+            max-width: 1280px;
+            min-height: 650px;
+            margin: 35px auto 80px;
+            padding-bottom: 45px;
+        }
+
+        /* Presentación */
+        body .presentacion {
+            margin-bottom: 30px;
+        }
+
+        body .presentacion h2 {
+            margin: 0 0 12px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 28px !important;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        body .presentacion p {
+            margin: 0;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Tabla del carrito */
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-carrito {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-carrito th,
+        .tabla-carrito td {
+            padding: 14px 12px;
+            vertical-align: middle;
+        }
+
+        .tabla-carrito th {
+            font-size: 12px;
+        }
+
+        .tabla-carrito td {
+            font-size: 13px;
+        }
+
+        /* Imágenes */
+        .producto-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .producto-info .portada-disco,
+        .producto-info img.portada-disco {
+            display: block;
+            width: 75px !important;
+            height: 75px !important;
+            max-width: 75px !important;
+            max-height: 75px !important;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .producto-info .sin-imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            min-width: 75px;
+            background: #f1f1f1;
+            color: #777;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .datos-disco {
+            min-width: 0;
+        }
+
+        .datos-disco strong {
+            display: block;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .datos-disco .artista {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Cantidades */
+        .control-cantidad {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-cantidad form {
+            margin: 0;
+        }
+
+        .control-cantidad .boton-cantidad {
+            cursor: pointer;
+        }
+
+        .numero-cantidad {
+            min-width: 18px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: normal;
+            background: transparent;
+            border: 0;
+            padding: 0;
+        }
+
+        /* Precios */
+        .precios-producto {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .precio-original {
+            color: #888;
+            font-size: 12px;
+            text-decoration: line-through;
+        }
+
+        .precio-oferta,
+        .precio-normal,
+        .subtotal {
+            color: #111;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .descuento {
+            font-size: 11px;
+        }
+
+        /* Resumen de compra */
+        .resumen-compra {
+            max-width: 100%;
+            margin-top: 35px;
+        }
+
+        .resumen-compra h3 {
+            font-size: 21px;
+        }
+
+        .total-precio {
+            font-weight: 700;
+        }
+
+        /* Formularios */
+        .campo-pago label {
+            font-size: 13px;
+        }
+
+        .campo-pago input,
+        .campo-pago select,
+        .campo-pago textarea {
+            box-sizing: border-box;
+            max-width: 100%;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        /* Dirección de entrega */
+        .fila-envio {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 18px;
+        }
+
+        .fila-envio .campo-pago input {
+            width: 100%;
+        }
+
+        /* Adaptación a móviles */
+        @media (max-width: 700px) {
+            body .encabezado .barra-superior {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            body .encabezado .navegacion {
+                justify-content: flex-start;
+            }
+
+            .tabla-carrito {
+                min-width: 760px;
+            }
+
+            .producto-info {
+                align-items: flex-start;
+            }
+
+            .fila-envio {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Encabezado -->
+    <header class="encabezado">
+
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'ver_carrito' %}">
+                    Carrito
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'historial_pedidos' %}">
+                    Pedidos
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'crear_solicitud' %}">
+                    Soporte
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Mensajes -->
+        {% if messages %}
+
+            <section class="mensajes-sistema" aria-live="polite">
+
+                {% for message in messages %}
+
+                    <div
+                        class="mensaje mensaje-{{ message.tags }}"
+                        role="alert"
+                    >
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- Presentación -->
+        <section class="presentacion">
+            <h2>Mi carrito</h2>
+        </section>
+
+        <!-- Artículos -->
+        <div class="tabla-contenedor">
+
+            <table class="tabla-carrito">
+
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                        <th aria-label="Acciones disponibles"></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for detalle in detalles %}
+
+                        <tr>
+
+                            <!-- Producto -->
+                            <td>
+
+                                <div class="producto-info">
+
+                                    {% if detalle.producto %}
+
+                                        {% if detalle.producto.imagen %}
+
+                                            <img
+                                                src="{{ detalle.producto.imagen.url }}"
+                                                alt="{{ detalle.producto.nombre }}"
+                                                class="portada-disco"
+                                                width="75"
+                                                height="75"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="sin-imagen">
+                                                Sin imagen
+                                            </div>
+
+                                        {% endif %}
+
+                                        <div class="datos-disco">
+
+                                            <strong>
+                                                {{ detalle.producto.nombre }}
+                                            </strong>
+
+                                            <span class="artista">
+                                                {{ detalle.producto.artista }}
+                                            </span>
+
+                                        </div>
+
+                                    {% elif detalle.caja_misteriosa %}
+
+                                        {% if detalle.caja_misteriosa.imagen %}
+
+                                            <img
+                                                src="{{ detalle.caja_misteriosa.imagen.url }}"
+                                                alt="{{ detalle.caja_misteriosa.nombre }}"
+                                                class="portada-disco"
+                                                width="75"
+                                                height="75"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="sin-imagen">
+                                                Sin imagen
+                                            </div>
+
+                                        {% endif %}
+
+                                        <div class="datos-disco">
+
+                                            <strong>
+                                                {{ detalle.caja_misteriosa.nombre }}
+                                            </strong>
+
+                                            <span class="artista">
+                                                Género:
+                                                {{ detalle.caja_misteriosa.genero }}
+                                            </span>
+
+                                            <span class="artista">
+                                                {{ detalle.caja_misteriosa.cantidad_discos }}
+                                                disco{{ detalle.caja_misteriosa.cantidad_discos|pluralize }}
+                                                sorpresa
+                                            </span>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                            <!-- Cantidad -->
+                            <td>
+
+                                <div class="control-cantidad">
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'disminuir_cantidad' detalle.id %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="boton-cantidad"
+                                            aria-label="Disminuir cantidad"
+                                        >
+                                            −
+                                        </button>
+
+                                    </form>
+
+                                    <span class="numero-cantidad">
+                                        {{ detalle.cantidad }}
+                                    </span>
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'aumentar_cantidad' detalle.id %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="boton-cantidad"
+                                            aria-label="Aumentar cantidad"
+                                        >
+                                            +
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Precio -->
+                            <td>
+
+                                {% if detalle.producto and detalle.producto.descuento_activo %}
+
+                                    <div class="precios-producto">
+
+                                        <span class="precio-original">
+                                            ${{ detalle.producto.precio|floatformat:2 }}
+                                        </span>
+
+                                        <strong class="precio-oferta">
+                                            ${{ detalle.precio_unitario|floatformat:2 }}
+                                        </strong>
+
+                                        <span class="descuento">
+                                            {{ detalle.producto.descuento_activo|floatformat:0 }}%
+                                            de descuento
+                                        </span>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <strong class="precio-normal">
+                                        ${{ detalle.precio_unitario|floatformat:2 }}
+                                    </strong>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Subtotal -->
+                            <td>
+
+                                <strong class="subtotal">
+                                    ${{ detalle.subtotal|floatformat:2 }}
+                                </strong>
+
+                            </td>
+
+                            <!-- Eliminar -->
+                            <td>
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'eliminar_carrito' detalle.id %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="boton-eliminar"
+                                    >
+                                        Eliminar
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="5" class="carrito-vacio">
+                                Tu carrito está vacío.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Resumen -->
+        <section class="resumen-compra">
+
+            {% if detalles %}
+
+                <h3>
+                    Total de compra:
+
+                    <span class="total-precio">
+                        ${{ total|floatformat:2 }} MXN
+                    </span>
+                </h3>
+
+                <form
+                    method="POST"
+                    action="{% url 'confirmar_pedido' %}"
+                    class="formulario-compra"
+                    id="formulario-pago"
+                    autocomplete="off"
+                >
+
+                    {% csrf_token %}
+
+                    {{ formulario_envio.metodo_pago }}
+
+                    <!-- Envío -->
+                    <div class="datos-envio">
+
+                        <h4>Datos de envío</h4>
+
+                        {{ formulario_envio.direccion_entrega.as_hidden }}
+
+                        <div class="fila-envio">
+
+                            <div class="campo-pago">
+                                <label for="id_calle">Calle:</label>
+                                <input
+                                    type="text"
+                                    id="id_calle"
+                                    placeholder="Nombre de la calle"
+                                    maxlength="60"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-pago">
+                                <label for="id_numero_domicilio">Número:</label>
+                                <input
+                                    type="text"
+                                    id="id_numero_domicilio"
+                                    placeholder="Ej. 125"
+                                    inputmode="numeric"
+                                    pattern="[0-9]+"
+                                    maxlength="10"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-pago">
+                                <label for="id_ciudad">Ciudad:</label>
+                                <input
+                                    type="text"
+                                    id="id_ciudad"
+                                    placeholder="Ej. Ciudad de México"
+                                    maxlength="40"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-pago">
+                                <label for="id_codigo_postal">Código postal:</label>
+                                <input
+                                    type="text"
+                                    id="id_codigo_postal"
+                                    placeholder="5 dígitos"
+                                    inputmode="numeric"
+                                    pattern="[0-9]{5}"
+                                    maxlength="5"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        {{ formulario_envio.direccion_entrega.errors }}
+
+                    </div>
+
+                    <!-- Pago -->
+                    <div class="seccion-pago">
+
+                        <h4>Datos de pago</h4>
+
+                        <div class="campos-metodo-pago">
+
+                            <div class="campo-pago">
+
+                                {{ formulario_envio.titular.label_tag }}
+
+                                {{ formulario_envio.titular }}
+
+                            </div>
+
+                            <div class="campo-pago">
+
+                                {{ formulario_envio.numero_tarjeta.label_tag }}
+
+                                {{ formulario_envio.numero_tarjeta }}
+
+                            </div>
+
+                            <div class="fila-pago">
+
+                                <div class="campo-pago">
+
+                                    {{ formulario_envio.vencimiento.label_tag }}
+
+                                    {{ formulario_envio.vencimiento }}
+
+                                </div>
+
+                                <div class="campo-pago">
+
+                                    {{ formulario_envio.cvv.label_tag }}
+
+                                    {{ formulario_envio.cvv }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Confirmación -->
+                    <div class="confirmacion-pago">
+
+                        <p>
+                            Total a pagar:
+
+                            <strong>
+                                ${{ total|floatformat:2 }} MXN
+                            </strong>
+                        </p>
+
+                        <button
+                            type="submit"
+                            class="boton-confirmar"
+                        >
+                            Pagar ahora
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% endif %}
+
+            <a
+                href="{% url 'lista_productos' %}"
+                class="seguir-comprando"
+            >
+                Seguir comprando
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+
+    <!-- Validación de campos -->
+    <script>
+        const titular = document.getElementById('id_titular');
+        const numero = document.getElementById('id_numero_tarjeta');
+        const vencimiento = document.getElementById('id_vencimiento');
+        const cvv = document.getElementById('id_cvv');
+
+        // Dirección de envío
+        const formularioPago = document.getElementById('formulario-pago');
+        const direccionEntrega = document.getElementById('id_direccion_entrega');
+        const calle = document.getElementById('id_calle');
+        const numeroDomicilio = document.getElementById('id_numero_domicilio');
+        const ciudad = document.getElementById('id_ciudad');
+        const codigoPostal = document.getElementById('id_codigo_postal');
+
+        // Solo números para el domicilio
+        if (numeroDomicilio) {
+            numeroDomicilio.addEventListener('input', function () {
+                this.value = this.value
+                    .replace(/\D/g, '')
+                    .slice(0, 10);
+            });
+        }
+
+        // Código postal: 5 dígitos
+        if (codigoPostal) {
+            codigoPostal.addEventListener('input', function () {
+                this.value = this.value
+                    .replace(/\D/g, '')
+                    .slice(0, 5);
+            });
+        }
+
+        // Unir los datos de envío
+        if (formularioPago && direccionEntrega) {
+            formularioPago.addEventListener('submit', function () {
+                direccionEntrega.value =
+                    'Calle: ' + calle.value.trim() +
+                    ', Número: ' + numeroDomicilio.value.trim() +
+                    ', Ciudad: ' + ciudad.value.trim() +
+                    ', Código postal: ' + codigoPostal.value.trim();
+            });
+        }
+
+        // Solo letras en el titular
+        if (titular) {
+            titular.addEventListener('input', function () {
+                this.value = this.value
+                    .replace(/[^\p{L}\s'-]/gu, '')
+                    .slice(0, 60);
+            });
+        }
+
+        // Tarjeta: 16 números
+        if (numero) {
+            numero.addEventListener('input', function () {
+                const digitos = this.value
+                    .replace(/\D/g, '')
+                    .slice(0, 16);
+
+                this.value = digitos
+                    .replace(/(.{4})/g, '$1 ')
+                    .trim();
+            });
+        }
+
+        // Vencimiento: MM/AA
+        if (vencimiento) {
+            vencimiento.addEventListener('input', function () {
+                const digitos = this.value
+                    .replace(/\D/g, '')
+                    .slice(0, 4);
+
+                if (digitos.length > 2) {
+                    this.value =
+                        digitos.slice(0, 2) + '/' + digitos.slice(2);
+                } else {
+                    this.value = digitos;
+                }
+            });
+        }
+
+        // CVV: 3 números
+        if (cvv) {
+            cvv.addEventListener('input', function () {
+                this.value = this.value
+                    .replace(/\D/g, '')
+                    .slice(0, 3);
+            });
+        }
+    </script>
+{% endblock %}

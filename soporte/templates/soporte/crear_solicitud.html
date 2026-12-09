@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Centro de soporte - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+
+    <!-- Estilos de soporte -->
+    <link rel="stylesheet" href="{% static 'soporte/estilos.css' %}">
+
+    <style>
+        /* Encabezado */
+        body .encabezado {
+            width: 100%;
+            background: #f7f7f7;
+            border: 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        body .encabezado .barra-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1280px;
+            min-height: 87px;
+            margin: 0 auto;
+            padding: 18px 0;
+            gap: 24px;
+        }
+
+        body .encabezado .marca {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-nombre {
+            display: block;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 26px !important;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-subtitulo {
+            display: block;
+            margin-top: 4px;
+            padding-left: 2px;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-size: 11px !important;
+            font-weight: 600;
+            letter-spacing: 5px;
+            line-height: 1.2;
+        }
+
+        body .encabezado .navegacion {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        body .encabezado .navegacion a,
+        body .encabezado .navegacion span {
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+        }
+
+        /* Contenido principal */
+        body .contenedor {
+            width: 90%;
+            max-width: 1280px;
+            min-height: 650px;
+            margin: 35px auto 80px;
+            padding-bottom: 45px;
+        }
+
+        /* Presentación */
+        body .presentacion {
+            margin-bottom: 28px;
+        }
+
+        body .presentacion h2 {
+            margin: 0 0 12px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 28px !important;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        body .presentacion p {
+            margin: 0;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Distribución de soporte */
+        body .contenido-soporte {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+            align-items: start;
+            gap: 24px;
+            width: 100%;
+        }
+
+        /* Tarjetas */
+        body .tarjeta-soporte {
+            box-sizing: border-box;
+            min-width: 0;
+            margin: 0;
+            padding: 26px;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+        body .tarjeta-soporte h3 {
+            margin: 0 0 22px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        /* Formulario */
+        body .tarjeta-soporte form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        body .tarjeta-soporte .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 0;
+        }
+
+        body .tarjeta-soporte .campo label {
+            color: #333;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        body .tarjeta-soporte .campo input,
+        body .tarjeta-soporte .campo textarea,
+        body .tarjeta-soporte .campo select {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            min-height: 43px;
+            margin: 0;
+            padding: 11px 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            outline: none;
+        }
+
+        body .tarjeta-soporte .campo textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        body .tarjeta-soporte .campo input:focus,
+        body .tarjeta-soporte .campo textarea:focus,
+        body .tarjeta-soporte .campo select:focus {
+            border-color: #555;
+        }
+
+        body .tarjeta-soporte .campo input[readonly] {
+            background: #f6f6f6;
+            color: #555;
+            cursor: default;
+        }
+
+        /* Errores de formulario */
+        body .tarjeta-soporte .errorlist {
+            margin: 5px 0 0;
+            padding-left: 18px;
+            color: #a13939;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Botones */
+        body .boton-soporte,
+        body .enlace-soporte {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: fit-content;
+            min-height: 38px;
+            margin: 0;
+            padding: 10px 18px;
+            border: 1px solid #111;
+            border-radius: 4px;
+            background: #111;
+            color: #fff !important;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        body .boton-soporte:hover,
+        body .enlace-soporte:hover {
+            background: #333;
+            color: #fff !important;
+        }
+
+        /* Estados de solicitudes */
+        body .tarjeta-estados p {
+            margin: 0 0 16px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        body .lista-estados {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0 24px;
+        }
+
+        body .lista-estados p {
+            display: flex;
+            align-items: center;
+            min-height: 36px;
+            margin: 0;
+            padding: 8px 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            background: #fafafa;
+            color: #444;
+            font-size: 13px;
+        }
+
+        body .tarjeta-estados .enlace-soporte {
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            body .contenido-soporte {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            body .encabezado .barra-superior {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            body .encabezado .navegacion {
+                justify-content: flex-start;
+            }
+
+            body .tarjeta-soporte {
+                padding: 19px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'ver_carrito' %}">
+                    Carrito
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'historial_pedidos' %}">
+                    Pedidos
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'crear_solicitud' %}">
+                    Soporte
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>Centro de soporte</h2>
+
+        </section>
+
+        <div class="contenido-soporte">
+
+            <!-- Formulario -->
+            <section class="tarjeta-soporte">
+
+                <h3>Contactar a soporte</h3>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    <!-- Usuario -->
+                    <div class="campo">
+
+                        <label for="nombre-usuario">
+                            Nombre del usuario
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre-usuario"
+                            value="{{ user.username }}"
+                            readonly
+                        >
+
+                    </div>
+
+                    <!-- Asunto -->
+                    <div class="campo">
+
+                        <label for="{{ form.asunto.id_for_label }}">
+                            Asunto
+                        </label>
+
+                        {{ form.asunto }}
+                        {{ form.asunto.errors }}
+
+                    </div>
+
+                    <!-- Descripción -->
+                    <div class="campo">
+
+                        <label for="{{ form.descripcion.id_for_label }}">
+                            Descripción del problema
+                        </label>
+
+                        {{ form.descripcion }}
+                        {{ form.descripcion.errors }}
+
+                    </div>
+
+                    <!-- Enviar solicitud -->
+                    <button
+                        type="submit"
+                        class="boton-soporte"
+                    >
+                        Enviar solicitud
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Estados -->
+            <aside class="tarjeta-soporte tarjeta-estados">
+
+                <h3>Mis solicitudes</h3>
+
+                <a
+                    href="{% url 'mis_solicitudes' %}"
+                    class="boton-soporte enlace-soporte"
+                >
+                    Ver mis solicitudes
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

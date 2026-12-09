@@ -1,0 +1,1269 @@
+{% extends "base.html" %}
+{% load static %}
+{% load roles %}
+
+{% block titulo %}Catálogo de discos - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+    <link rel="stylesheet" href="{% static 'productos/estilos.css' %}">
+
+    <style>
+        /* Encabezado */
+        body .encabezado {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navegacion form {
+            margin: 0;
+        }
+
+        .navegacion .boton-sesion {
+            min-height: 36px;
+        }
+
+        /* Destacados */
+        .seccion-destacados {
+            margin: 30px 0 35px;
+        }
+
+        .seccion-destacados h2 {
+            margin-bottom: 8px;
+        }
+
+        .lista-destacados {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 20px;
+        }
+
+        .tarjeta-destacada {
+            display: flex;
+            flex-direction: column;
+            width: 200px !important;
+            max-width: 200px !important;
+            flex: 0 0 200px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .imagen-destacada {
+            display: block !important;
+            width: 174px !important;
+            max-width: 174px !important;
+            height: 174px !important;
+            max-height: 174px !important;
+            object-fit: cover !important;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .destacada-sin-imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 174px;
+            height: 174px;
+            margin-bottom: 10px;
+            background: #eee;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .etiqueta-destacado {
+            display: inline-block;
+            align-self: flex-start;
+            margin-bottom: 8px;
+            padding: 4px 7px;
+            background: #111;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        .tarjeta-destacada h3 {
+            margin: 0 0 5px;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .artista-destacado {
+            margin: 0 0 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .precio-destacado {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .precio-anterior {
+            display: block;
+            color: #888;
+            text-decoration: line-through;
+            font-size: 12px;
+        }
+
+        .descuento-destacado {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .boton-destacado {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .tarjeta-destacada form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .acciones-destacado {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .texto-destacado {
+            display: block;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Disponibilidad */
+        .disponibilidad {
+            font-size: 14px;
+            color: #444;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            padding: 0;
+            font-weight: normal;
+        }
+
+        .disponibilidad-agotada {
+            color: #777;
+        }
+
+        .acciones-producto {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .acciones-producto form {
+            margin: 0;
+        }
+
+        /* Tabla */
+        .col-precio,
+        .col-accion {
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+
+        .tabla-solo-consulta th:first-child,
+        .tabla-solo-consulta td:first-child {
+            width: 70%;
+        }
+
+        .tabla-solo-consulta th:last-child,
+        .tabla-solo-consulta td:last-child {
+            width: 30%;
+        }
+
+        .enlace-boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        /* Paginación */
+        .resumen-catalogo {
+            margin: 0 0 12px;
+            color: #555;
+        }
+
+        .paginacion-catalogo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .paginacion-catalogo[hidden],
+        .fila-producto[hidden],
+        #sin-resultados[hidden] {
+            display: none !important;
+        }
+
+        .paginacion-catalogo button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #numero-pagina {
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Cajas misteriosas */
+        .seccion-cajas {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #ddd;
+            scroll-margin-top: 160px;
+        }
+
+        .lista-cajas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .tarjeta-caja {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 16px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .imagen-caja,
+        .caja-sin-imagen {
+            width: 100%;
+            height: 220px;
+            border-radius: 5px;
+            margin-bottom: 16px;
+            background: #f5f5f5;
+        }
+
+        .imagen-caja {
+            display: block;
+            object-fit: contain;
+            max-width: 100%;
+        }
+
+        .caja-sin-imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .etiqueta-caja {
+            display: inline-block;
+            align-self: flex-start;
+            background: #171717;
+            color: #fff;
+            border-radius: 3px;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-caja h3 {
+            font-size: 18px;
+            margin: 0 0 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .cantidad-discos-caja {
+            font-size: 13px;
+            color: #555;
+            margin: 0 0 12px;
+        }
+
+        .informacion-caja {
+            margin-top: auto;
+            border-top: 1px solid #e5e5e5;
+            padding-top: 15px;
+        }
+
+        .precio-caja {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #171717;
+        }
+
+        .acciones-caja {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .acciones-caja form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .acciones-caja .boton-carrito {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .sin-cajas {
+            color: #666;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Pantallas pequeñas */
+        @media (max-width: 700px) {
+            .lista-destacados {
+                gap: 12px;
+            }
+
+            .lista-cajas {
+                grid-template-columns: 1fr;
+            }
+
+            .imagen-caja,
+            .caja-sin-imagen {
+                height: 220px;
+            }
+
+            .tabla-solo-consulta {
+                min-width: 550px;
+            }
+
+            .seccion-cajas {
+                scroll-margin-top: 250px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+{% obtener_rol user as rol %}
+    <!-- Menú -->
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="#cajas-misteriosas">
+                    Cajas misteriosas
+                </a>
+
+                {% if rol == 'administrador' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_administracion' %}">
+                        Administración
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'reporte_ventas' %}">
+                        Reportes
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_soporte' %}">
+                        Soporte
+                    </a>
+
+                {% elif rol == 'cliente' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'ver_carrito' %}">
+                        Carrito
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'historial_pedidos' %}">
+                        Pedidos
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'crear_solicitud' %}">
+                        Soporte
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'mis_solicitudes' %}">
+                        Mis solicitudes
+                    </a>
+
+                {% elif rol == 'marketing' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_marketing' %}">
+                        Marketing
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'reporte_ventas' %}">
+                        Reportes
+                    </a>
+
+                {% elif rol == 'soporte' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_soporte' %}">
+                        Panel de Soporte
+                    </a>
+
+                {% elif rol == 'invitado' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'login' %}">
+                        Iniciar sesión
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'registro' %}">
+                        Registrarse
+                    </a>
+
+                {% endif %}
+
+                {% if user.is_authenticated %}
+
+                    <span>|</span>
+
+                    <span>{{ user.username }}</span>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="boton-sesion">
+                            Cerrar sesión
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Mensajes -->
+        {% if messages %}
+
+            <section class="mensajes-sistema" aria-live="polite">
+
+                {% for message in messages %}
+
+                    <div class="mensaje mensaje-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- Presentación -->
+        <section class="presentacion">
+            <h2>Catálogo de discos</h2>
+        </section>
+
+        <!-- Álbumes destacados -->
+        {% if destacados %}
+
+            <section class="seccion-destacados">
+
+                <h2>Álbumes destacados</h2>
+
+                <div class="lista-destacados">
+
+                    {% for producto in destacados %}
+
+                        <article class="tarjeta-destacada">
+
+                            {% if producto.imagen %}
+
+                                <img
+                                    src="{{ producto.imagen.url }}"
+                                    alt="Portada de {{ producto.nombre }}"
+                                    class="imagen-destacada"
+                                >
+
+                            {% else %}
+
+                                <div class="destacada-sin-imagen">
+                                    Sin imagen
+                                </div>
+
+                            {% endif %}
+
+                            <span class="etiqueta-destacado">
+                                DESTACADO
+                            </span>
+
+                            <h3>{{ producto.nombre }}</h3>
+
+                            <p class="artista-destacado">
+                                {{ producto.artista }}
+                            </p>
+
+                            {% if producto.descuento_activo %}
+
+                                <span class="precio-anterior">
+                                    ${{ producto.precio|floatformat:2 }} MXN
+                                </span>
+
+                                <strong class="precio-destacado">
+                                    ${{ producto.precio_final|floatformat:2 }} MXN
+                                </strong>
+
+                                <span class="descuento-destacado">
+                                    {{ producto.descuento_activo|floatformat:0 }}%
+                                    de descuento
+                                </span>
+
+                            {% else %}
+
+                                <strong class="precio-destacado">
+                                    ${{ producto.precio|floatformat:2 }} MXN
+                                </strong>
+
+                            {% endif %}
+
+                            <div class="acciones-destacado">
+
+                                {% if producto.cantidad > 0 %}
+
+                                    <span class="disponibilidad">{{ producto.cantidad }}</span>
+
+                                    {% if rol == 'cliente' %}
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'agregar_carrito' producto.id %}"
+                                            class="js-agregar-disco"
+                                        >
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="boton-carrito boton-destacado"
+                                            >
+                                                Agregar al carrito
+                                            </button>
+
+                                        </form>
+
+                                    {% elif rol == 'invitado' %}
+
+                                        <a
+                                            href="{% url 'login' %}"
+                                            class="boton-carrito enlace-boton boton-destacado"
+                                        >
+                                            Iniciar sesión
+                                        </a>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <span class="disponibilidad disponibilidad-agotada">0</span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- Buscador -->
+        <section class="seccion-busqueda">
+
+            <label for="buscador">
+                Buscar discos
+            </label>
+
+            <div class="busqueda">
+
+                <input
+                    type="search"
+                    id="buscador"
+                    placeholder="Título o artista"
+                >
+
+                <button type="button" id="boton-buscar">
+                    Buscar
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Catálogo -->
+        <section class="seccion-catalogo">
+
+            <p
+                class="resumen-catalogo"
+                id="resumen-catalogo"
+                aria-live="polite"
+            >
+                {{ productos|length }} discos
+            </p>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-productos {% if rol != 'cliente' and rol != 'invitado' %}tabla-solo-consulta{% endif %}">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Disco y artista</th>
+
+                            <th class="col-precio">
+                                Precio
+                            </th>
+
+                            {% if rol == 'cliente' or rol == 'invitado' %}
+
+                                <th class="col-accion">
+                                    Disponibilidad
+                                </th>
+
+                            {% endif %}
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for producto in productos %}
+
+                            <tr class="fila-producto">
+
+                                <td>
+
+                                    <div class="disco-info">
+
+                                        {% if producto.imagen %}
+
+                                            <img
+                                                src="{{ producto.imagen.url }}"
+                                                alt="Portada de {{ producto.nombre }}"
+                                                class="portada-disco"
+                                                loading="lazy"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="sin-imagen">
+                                                Sin imagen
+                                            </div>
+
+                                        {% endif %}
+
+                                        <div class="datos-disco">
+
+                                            <strong>
+                                                {{ producto.nombre }}
+                                            </strong>
+
+                                            <span class="artista">
+                                                {{ producto.artista }}
+                                            </span>
+
+                                            {% if producto.destacado %}
+
+                                                <span class="texto-destacado">
+                                                    Destacado
+                                                </span>
+
+                                            {% endif %}
+
+                                            {% if rol != 'cliente' and rol != 'invitado' %}
+
+                                                {% if producto.cantidad > 0 %}
+
+                                                    <span class="disponibilidad">{{ producto.cantidad }}</span>
+
+                                                {% else %}
+
+                                                    <span class="disponibilidad disponibilidad-agotada">0</span>
+
+                                                {% endif %}
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- Precio -->
+                                <td class="col-precio">
+
+                                    {% if producto.descuento_activo %}
+
+                                        <span class="precio-original">
+                                            ${{ producto.precio|floatformat:2 }} MXN
+                                        </span>
+
+                                        <strong class="precio-oferta">
+                                            ${{ producto.precio_final|floatformat:2 }} MXN
+                                        </strong>
+
+                                        <span class="descuento">
+                                            {{ producto.descuento_activo|floatformat:0 }}%
+                                            de descuento
+                                        </span>
+
+                                    {% else %}
+
+                                        <strong class="precio-normal">
+                                            ${{ producto.precio|floatformat:2 }} MXN
+                                        </strong>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Disponibilidad y compra -->
+                                {% if rol == 'cliente' or rol == 'invitado' %}
+
+                                    <td class="col-accion">
+
+                                        <div class="acciones-producto">
+
+                                            {% if producto.cantidad > 0 %}
+
+                                                <span class="disponibilidad">{{ producto.cantidad }}</span>
+
+                                                {% if rol == 'cliente' %}
+
+                                                    <form
+                                                        method="POST"
+                                                        action="{% url 'agregar_carrito' producto.id %}"
+                                                        class="js-agregar-disco"
+                                                    >
+                                                        {% csrf_token %}
+
+                                                        <button
+                                                            type="submit"
+                                                            class="boton-carrito"
+                                                        >
+                                                            Agregar al carrito
+                                                        </button>
+
+                                                    </form>
+
+                                                {% else %}
+
+                                                    <a
+                                                        href="{% url 'login' %}"
+                                                        class="boton-carrito enlace-boton"
+                                                    >
+                                                        Iniciar sesión
+                                                    </a>
+
+                                                {% endif %}
+
+                                            {% else %}
+
+                                                <span class="disponibilidad disponibilidad-agotada">0</span>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </td>
+
+                                {% endif %}
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="{% if rol == 'cliente' or rol == 'invitado' %}3{% else %}2{% endif %}">
+                                    No hay discos registrados.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="sin-resultados" hidden>
+                No se encontraron discos.
+            </p>
+
+            <!-- Paginación -->
+            <nav
+                class="paginacion-catalogo"
+                id="paginacion-catalogo"
+                aria-label="Páginas del catálogo"
+                hidden
+            >
+
+                <button type="button" class="boton-base" id="pagina-anterior">
+                    Anterior
+                </button>
+
+                <span id="numero-pagina" aria-live="polite"></span>
+
+                <button type="button" class="boton-base" id="pagina-siguiente">
+                    Siguiente
+                </button>
+
+            </nav>
+
+        </section>
+
+        <!-- Cajas misteriosas -->
+        <section
+            class="seccion-catalogo seccion-cajas"
+            id="cajas-misteriosas"
+        >
+
+            <div class="presentacion">
+
+                <h2>Cajas misteriosas</h2>
+
+            </div>
+
+            <div class="lista-cajas">
+
+                {% for caja in cajas %}
+
+                    <article class="tarjeta-caja">
+
+                        {% if caja.imagen %}
+
+                            <img
+                                src="{{ caja.imagen.url }}"
+                                alt="Imagen de {{ caja.nombre }}"
+                                class="imagen-caja"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="caja-sin-imagen">
+                                Sin imagen
+                            </div>
+
+                        {% endif %}
+
+                        {% if caja.tipo == 'aleatoria' %}
+
+                            <span class="etiqueta-caja">
+                                ALEATORIA
+                            </span>
+
+                        {% else %}
+
+                            <span class="etiqueta-caja">
+                                {{ caja.genero|upper }}
+                            </span>
+
+                        {% endif %}
+
+                        <h3>{{ caja.nombre }}</h3>
+
+                        <p class="cantidad-discos-caja">
+
+                            {{ caja.cantidad_discos }} disco{{ caja.cantidad_discos|pluralize }}
+
+                        </p>
+
+                        <div class="informacion-caja">
+
+                            <strong class="precio-caja">
+                                ${{ caja.precio|floatformat:2 }} MXN
+                            </strong>
+
+                            <div class="acciones-caja">
+
+                                {% if caja.cantidad > 0 %}
+
+                                    <span class="disponibilidad">{{ caja.cantidad }}</span>
+
+                                    {% if rol == 'cliente' %}
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'agregar_caja_carrito' caja.id %}"
+                                            class="js-agregar-caja"
+                                        >
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="boton-carrito"
+                                            >
+                                                Agregar al carrito
+                                            </button>
+
+                                        </form>
+
+                                    {% elif rol == 'invitado' %}
+
+                                        <a
+                                            href="{% url 'login' %}"
+                                            class="boton-carrito enlace-boton"
+                                        >
+                                            Iniciar sesión
+                                        </a>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <span class="disponibilidad disponibilidad-agotada">0</span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="sin-cajas">
+                        No hay cajas misteriosas disponibles.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+
+    <script>
+        // Buscador y paginación
+        const buscador = document.getElementById('buscador');
+        const botonBuscar = document.getElementById('boton-buscar');
+
+        const filas = Array.from(
+            document.querySelectorAll('.fila-producto')
+        );
+
+        const sinResultados = document.getElementById('sin-resultados');
+        const resumen = document.getElementById('resumen-catalogo');
+        const paginacion = document.getElementById('paginacion-catalogo');
+
+        const anterior = document.getElementById('pagina-anterior');
+        const siguiente = document.getElementById('pagina-siguiente');
+        const numeroPagina = document.getElementById('numero-pagina');
+
+        const discosPorPagina = 10;
+
+        let paginaActual = 1;
+
+        function normalizarTexto(texto) {
+
+            return texto
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+
+        }
+
+        function mostrarDiscos() {
+
+            const texto = normalizarTexto(
+                buscador.value.trim()
+            );
+
+            const encontrados = filas.filter(function (fila) {
+
+                const nombre = fila.querySelector(
+                    '.datos-disco strong'
+                ).textContent;
+
+                const artista = fila.querySelector(
+                    '.datos-disco .artista'
+                ).textContent;
+
+                return normalizarTexto(
+                    nombre + ' ' + artista
+                ).includes(texto);
+
+            });
+
+            const totalPaginas = Math.max(
+                1,
+                Math.ceil(encontrados.length / discosPorPagina)
+            );
+
+            paginaActual = Math.max(
+                1,
+                Math.min(paginaActual, totalPaginas)
+            );
+
+            const inicio = (paginaActual - 1) * discosPorPagina;
+
+            const fin = Math.min(
+                inicio + discosPorPagina,
+                encontrados.length
+            );
+
+            filas.forEach(function (fila) {
+                fila.hidden = true;
+            });
+
+            encontrados.slice(inicio, fin).forEach(function (fila) {
+                fila.hidden = false;
+            });
+
+            sinResultados.hidden =
+                encontrados.length > 0 || filas.length === 0;
+
+            if (encontrados.length > 0) {
+
+                resumen.textContent =
+                    `${inicio + 1}–${fin} de ${encontrados.length} discos`;
+
+            } else {
+
+                resumen.textContent =
+                    '0 discos';
+
+            }
+
+            paginacion.hidden = totalPaginas <= 1;
+
+            numeroPagina.textContent =
+                `Página ${paginaActual} de ${totalPaginas}`;
+
+            anterior.disabled = paginaActual === 1;
+
+            siguiente.disabled = paginaActual === totalPaginas;
+
+        }
+
+        function buscarDiscos() {
+
+            paginaActual = 1;
+
+            mostrarDiscos();
+
+        }
+
+        function cambiarPagina(direccion) {
+
+            paginaActual += direccion;
+
+            mostrarDiscos();
+
+            const encabezado = document.querySelector('.encabezado');
+
+            const posicion =
+                resumen.getBoundingClientRect().top + window.scrollY;
+
+            window.scrollTo({
+
+                top: Math.max(
+                    0,
+                    posicion - encabezado.offsetHeight - 15
+                ),
+
+                behavior: 'smooth'
+
+            });
+
+        }
+
+        botonBuscar.addEventListener('click', buscarDiscos);
+
+        buscador.addEventListener('input', buscarDiscos);
+
+        buscador.addEventListener('keydown', function (evento) {
+
+            if (evento.key === 'Enter') {
+
+                buscarDiscos();
+
+            }
+
+        });
+
+        anterior.addEventListener('click', function () {
+
+            cambiarPagina(-1);
+
+        });
+
+        siguiente.addEventListener('click', function () {
+
+            cambiarPagina(1);
+
+        });
+
+        mostrarDiscos();
+
+        // Conservar posición del catálogo
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const clave = 'myc_posicion_catalogo';
+
+            document.querySelectorAll(
+                '.js-agregar-disco, .js-agregar-caja'
+            ).forEach(function (formulario) {
+
+                formulario.addEventListener('submit', function () {
+
+                    const datos = {
+
+                        ruta: window.location.pathname,
+                        posicion: window.scrollY,
+                        busqueda: buscador.value,
+                        pagina: paginaActual,
+                        fecha: Date.now()
+
+                    };
+
+                    sessionStorage.setItem(
+                        clave,
+                        JSON.stringify(datos)
+                    );
+
+                });
+
+            });
+
+            const guardado = sessionStorage.getItem(clave);
+
+            if (!guardado) {
+
+                return;
+
+            }
+
+            sessionStorage.removeItem(clave);
+
+            let datos;
+
+            try {
+
+                datos = JSON.parse(guardado);
+
+            } catch (error) {
+
+                return;
+
+            }
+
+            const mismaPagina =
+                datos.ruta === window.location.pathname;
+
+            const reciente =
+                Date.now() - datos.fecha < 60000;
+
+            if (!mismaPagina || !reciente) {
+
+                return;
+
+            }
+
+            buscador.value = datos.busqueda || '';
+
+            paginaActual = Number(datos.pagina) || 1;
+
+            mostrarDiscos();
+
+            window.addEventListener('load', function () {
+
+                requestAnimationFrame(function () {
+
+                    requestAnimationFrame(function () {
+
+                        window.scrollTo(
+                            0,
+                            Number(datos.posicion) || 0
+                        );
+
+                    });
+
+                });
+
+            });
+
+        });
+    </script>
+{% endblock %}

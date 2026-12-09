@@ -1,0 +1,1129 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Panel de Marketing - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+    <link rel="stylesheet" href="{% static 'productos/panel_admin.css' %}">
+
+    <style>
+        .contenedor {
+            padding-bottom: 45px;
+        }
+
+        .presentacion {
+            margin-bottom: 25px;
+        }
+
+        .presentacion h2 {
+            margin-bottom: 8px;
+        }
+
+        .presentacion p {
+            margin: 0;
+            color: #555;
+        }
+
+        /* Resumen */
+        .resumen-marketing {
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-estadistica {
+            box-sizing: border-box;
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .tarjeta-estadistica span {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 12px;
+        }
+
+        .tarjeta-estadistica strong {
+            display: block;
+            font-size: 25px;
+            line-height: 1.2;
+        }
+
+        /* Secciones */
+        .seccion-productos {
+            margin-top: 0 !important;
+            margin-bottom: 38px !important;
+        }
+
+        .cabecera-seccion {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .cabecera-seccion h3 {
+            margin: 0 !important;
+            line-height: 1.4;
+        }
+
+        .descripcion-seccion {
+            margin: 0 0 16px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Reportes */
+        .bloque-reportes {
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            flex-wrap: wrap;
+            gap: 24px;
+            box-sizing: border-box;
+            padding: 20px 24px;
+            margin-bottom: 38px !important;
+            border: 1px solid #dedede;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .informacion-reportes {
+            flex: 0 1 500px;
+            min-width: 0;
+        }
+
+        .informacion-reportes h3 {
+            margin: 0 0 8px !important;
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .informacion-reportes p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .boton-reportes {
+            display: inline-flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            box-sizing: border-box;
+            min-height: 38px;
+            padding: 9px 17px;
+            margin: 0;
+            border: 1px solid #111;
+            border-radius: 4px;
+            background: #111;
+            color: #fff !important;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none !important;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .boton-reportes:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* Botones */
+        .boton-marketing {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
+            min-height: 36px;
+            margin: 0 !important;
+            padding: 8px 15px !important;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background: #f5f5f5;
+            color: #111;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .boton-marketing:hover {
+            background: #e5e5e5;
+        }
+
+        .boton-principal {
+            background: #111 !important;
+            border-color: #111 !important;
+            color: #fff !important;
+        }
+
+        .boton-principal:hover {
+            background: #333 !important;
+        }
+
+        .boton-eliminar {
+            background: #fff !important;
+            border-color: #aaa !important;
+            color: #333 !important;
+        }
+
+        .boton-eliminar:hover {
+            background: #f4f4f4 !important;
+        }
+
+        /* Tablas */
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-admin {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-admin th,
+        .tabla-admin td {
+            padding: 12px 10px;
+            vertical-align: middle !important;
+        }
+
+        .tabla-admin th {
+            font-size: 12px;
+        }
+
+        .tabla-admin td {
+            font-size: 13px;
+        }
+
+        .tabla-admin .columna-centrada {
+            text-align: center !important;
+        }
+
+        .tabla-admin .columna-acciones {
+            min-width: 140px;
+            text-align: center !important;
+        }
+
+        .acciones-marketing {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-wrap: wrap;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .acciones-marketing form {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .acciones-marketing .boton-marketing {
+            min-width: 85px;
+        }
+
+        .accion-individual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 !important;
+        }
+
+        /* Imágenes */
+        .disco-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .disco-info strong,
+        .disco-info span {
+            overflow-wrap: anywhere;
+        }
+
+        .portada-disco {
+            width: 50px !important;
+            height: 50px !important;
+            max-width: 50px !important;
+            max-height: 50px !important;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .imagen-publicacion {
+            display: block;
+            width: 60px !important;
+            height: 60px !important;
+            max-width: 60px !important;
+            max-height: 60px !important;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        /* Estados */
+        .estado-marketing,
+        .estado-publicacion {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .estado-borrador {
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .estado-lista {
+            background: #e8edf5;
+            color: #284663;
+        }
+
+        .estado-publicada {
+            background: #e6f2e8;
+            color: #246538;
+        }
+
+        .etiqueta-red {
+            display: inline-block;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f5f5f5;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Publicaciones */
+        .titulo-publicacion {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .descripcion-publicacion {
+            display: block;
+            max-width: 240px;
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .texto-secundario {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .acciones-inferiores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 1000px) {
+            .resumen-marketing {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .resumen-marketing {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bloque-reportes {
+                padding: 18px;
+                gap: 15px;
+            }
+
+            .informacion-reportes {
+                flex-basis: 100%;
+            }
+
+            .cabecera-seccion {
+                align-items: flex-start !important;
+            }
+
+            .tabla-admin {
+                min-width: 700px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'panel_marketing' %}">
+                    Marketing
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'reporte_ventas' %}">
+                    Reportes
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Mensajes -->
+        {% if messages %}
+
+            <section class="mensajes-sistema" aria-live="polite">
+
+                {% for message in messages %}
+
+                    <p class="mensaje mensaje-{{ message.tags }}">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>Panel de Marketing</h2>
+
+        </section>
+
+        <!-- Resumen -->
+        <section class="resumen-marketing">
+
+            <div class="tarjeta-estadistica">
+
+                <span>Promociones registradas</span>
+
+                <strong>
+                    {{ total_promociones }}
+                </strong>
+
+            </div>
+
+            <div class="tarjeta-estadistica">
+
+                <span>Promociones vigentes</span>
+
+                <strong>
+                    {{ promociones_activas }}
+                </strong>
+
+            </div>
+
+            <div class="tarjeta-estadistica">
+
+                <span>Productos en catálogo</span>
+
+                <strong>
+                    {{ total_productos }}
+                </strong>
+
+            </div>
+
+            <div class="tarjeta-estadistica">
+
+                <span>Productos destacados</span>
+
+                <strong>
+                    {{ total_destacados }}
+                </strong>
+
+            </div>
+
+            <div class="tarjeta-estadistica">
+
+                <span>Publicaciones registradas</span>
+
+                <strong>
+                    {{ total_publicaciones }}
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- Reportes -->
+        <section class="seccion-productos bloque-reportes">
+
+            <div class="informacion-reportes">
+
+                <h3>Estadísticas de ventas</h3>
+
+            </div>
+
+            <a href="{% url 'reporte_ventas' %}"
+               class="boton-reportes">
+
+                Ver reportes
+
+            </a>
+
+        </section>
+
+        <!-- Promociones -->
+        <section class="seccion-productos">
+
+            <div class="cabecera-seccion">
+
+                <h3>Promociones registradas</h3>
+
+                <a href="{% url 'crear_promocion' %}"
+                   class="boton-marketing boton-principal">
+
+                    Agregar promoción
+
+                </a>
+
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-admin">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Promoción</th>
+                            <th>Producto</th>
+
+                            <th class="columna-centrada">
+                                Descuento
+                            </th>
+
+                            <th class="columna-centrada">
+                                Vigencia
+                            </th>
+
+                            <th class="columna-centrada">
+                                Estado
+                            </th>
+
+                            <th class="columna-acciones">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for promocion in promociones %}
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        {{ promocion.nombre }}
+                                    </strong>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="disco-info">
+
+                                        {% if promocion.producto.imagen %}
+
+                                            <img
+                                                src="{{ promocion.producto.imagen.url }}"
+                                                alt="{{ promocion.producto.nombre }}"
+                                                class="portada-disco"
+                                            >
+
+                                        {% endif %}
+
+                                        <span>
+                                            {{ promocion.producto.nombre }}
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    <strong>
+                                        {{ promocion.descuento|floatformat:0 }}%
+                                    </strong>
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {{ promocion.fecha_inicio|date:"d/m/Y" }}
+
+                                    <br>
+
+                                    al
+
+                                    <br>
+
+                                    {{ promocion.fecha_fin|date:"d/m/Y" }}
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {% if promocion.esta_vigente %}
+
+                                        <span class="estado-marketing vigente">
+                                            Vigente
+                                        </span>
+
+                                    {% elif not promocion.activa %}
+
+                                        <span class="estado-marketing inactiva">
+                                            Desactivada
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado-marketing inactiva">
+                                            Fuera de vigencia
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="columna-acciones">
+
+                                    <div class="acciones-marketing">
+
+                                        <a href="{% url 'editar_promocion' promocion.id %}"
+                                           class="boton-marketing">
+
+                                            Editar
+
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{% url 'cambiar_estado_promocion' promocion.id %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    class="boton-marketing">
+
+                                                {% if promocion.activa %}
+
+                                                    Desactivar
+
+                                                {% else %}
+
+                                                    Activar
+
+                                                {% endif %}
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="6">
+                                    No hay promociones registradas.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Productos destacados -->
+        <section class="seccion-productos" id="destacados">
+
+            <div class="cabecera-seccion">
+
+                <h3>Productos destacados</h3>
+
+                {% if ver_todos_destacados %}
+
+                    <a href="{% url 'panel_marketing' %}#destacados"
+                       class="boton-marketing">
+
+                        Ver menos
+
+                    </a>
+
+                {% elif total_productos > 5 %}
+
+                    <a href="{% url 'panel_marketing' %}?destacados=todos#destacados"
+                       class="boton-marketing">
+
+                        Ver todos
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <p class="descripcion-seccion">{{ productos|length }} de {{ total_productos }} discos.</p>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-admin">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Álbum</th>
+
+                            <th>Artista</th>
+
+                            <th class="columna-centrada">
+                                Precio
+                            </th>
+
+                            <th class="columna-centrada">
+                                Existencias
+                            </th>
+
+                            <th class="columna-centrada">
+                                Destacado
+                            </th>
+
+                            <th class="columna-acciones">
+                                Acción
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for producto in productos %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="disco-info">
+
+                                        {% if producto.imagen %}
+
+                                            <img
+                                                src="{{ producto.imagen.url }}"
+                                                alt="{{ producto.nombre }}"
+                                                class="portada-disco"
+                                            >
+
+                                        {% endif %}
+
+                                        <strong>
+                                            {{ producto.nombre }}
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{ producto.artista }}
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    ${{ producto.precio_final|floatformat:2 }} MXN
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {{ producto.cantidad }}
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {% if producto.destacado %}
+
+                                        <span class="estado-marketing vigente">
+                                            Sí
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado-marketing inactiva">
+                                            No
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="columna-acciones">
+
+                                    <form method="POST"
+                                          action="{% url 'cambiar_destacado' producto.id %}"
+                                          class="accion-individual">
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="hidden"
+                                            name="destacados"
+                                            value="{% if ver_todos_destacados %}todos{% endif %}"
+                                        >
+
+                                        <button type="submit"
+                                                class="boton-marketing">
+
+                                            {% if producto.destacado %}
+
+                                                Quitar destacado
+
+                                            {% else %}
+
+                                                Destacar
+
+                                            {% endif %}
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="6">
+                                    No hay productos registrados.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% if ver_todos_destacados and total_productos > 5 %}
+
+                <div class="acciones-inferiores">
+
+                    <a href="{% url 'panel_marketing' %}#destacados"
+                       class="boton-marketing">
+
+                        Ver menos
+
+                    </a>
+
+                    <a href="#publicaciones"
+                       class="boton-marketing">
+
+                        Ir a publicaciones
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Publicaciones -->
+        <section class="seccion-productos" id="publicaciones">
+
+            <div class="cabecera-seccion">
+
+                <h3>Publicaciones para redes sociales</h3>
+
+                <a href="{% url 'crear_publicacion' %}"
+                   class="boton-marketing boton-principal">
+
+                    Crear publicación
+
+                </a>
+
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-admin">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Publicación</th>
+
+                            <th class="columna-centrada">
+                                Imagen
+                            </th>
+
+                            <th class="columna-centrada">
+                                Red social
+                            </th>
+
+                            <th>Álbum</th>
+
+                            <th class="columna-centrada">
+                                Estado
+                            </th>
+
+                            <th class="columna-centrada">
+                                Fecha
+                            </th>
+
+                            <th class="columna-acciones">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for publicacion in publicaciones %}
+
+                            <tr>
+
+                                <td>
+
+                                    <strong class="titulo-publicacion">
+
+                                        {{ publicacion.titulo }}
+
+                                    </strong>
+
+                                    <span class="descripcion-publicacion">
+
+                                        {{ publicacion.descripcion|truncatechars:100 }}
+
+                                    </span>
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {% if publicacion.imagen %}
+
+                                        <img
+                                            src="{{ publicacion.imagen.url }}"
+                                            alt="{{ publicacion.titulo }}"
+                                            class="imagen-publicacion"
+                                        >
+
+                                    {% elif publicacion.producto and publicacion.producto.imagen %}
+
+                                        <img
+                                            src="{{ publicacion.producto.imagen.url }}"
+                                            alt="{{ publicacion.producto.nombre }}"
+                                            class="imagen-publicacion"
+                                        >
+
+                                    {% else %}
+
+                                        <span class="texto-secundario">
+
+                                            Sin imagen
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    <span class="etiqueta-red">
+
+                                        {{ publicacion.get_red_social_display }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    {% if publicacion.producto %}
+
+                                        {{ publicacion.producto.nombre }}
+
+                                    {% else %}
+
+                                        <span class="texto-secundario">
+
+                                            Sin álbum relacionado
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {% if publicacion.estado == 'borrador' %}
+
+                                        <span class="estado-publicacion estado-borrador">
+
+                                            Borrador
+
+                                        </span>
+
+                                    {% elif publicacion.estado == 'lista' %}
+
+                                        <span class="estado-publicacion estado-lista">
+
+                                            Lista para publicar
+
+                                        </span>
+
+                                    {% elif publicacion.estado == 'publicada' %}
+
+                                        <span class="estado-publicacion estado-publicada">
+
+                                            Publicada
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {{ publicacion.fecha_creacion|date:"d/m/Y" }}
+
+                                </td>
+
+                                <td class="columna-acciones">
+
+                                    <div class="acciones-marketing">
+
+                                        <a href="{% url 'editar_publicacion' publicacion.id %}"
+                                           class="boton-marketing">
+
+                                            Editar
+
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{% url 'eliminar_publicacion' publicacion.id %}"
+                                              onsubmit="return confirm('¿Seguro que deseas eliminar esta publicación?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    class="boton-marketing boton-eliminar">
+
+                                                Eliminar
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    Todavía no hay publicaciones registradas.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

@@ -1,0 +1,280 @@
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #242424;
+}
+
+/* Menú */
+
+.encabezado {
+    background-color: #f7f7f7;
+    border: 1px solid #cccccc;
+}
+
+.barra-superior {
+    max-width: 1280px;
+    min-height: 87px;
+    margin: auto;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.barra-superior h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navegacion a {
+    color: #242424;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navegacion a:hover {
+    text-decoration: underline;
+}
+
+/* Contenido */
+
+.contenedor {
+    max-width: 1280px;
+    min-height: 650px;
+    margin: 35px auto 80px;
+}
+
+.presentacion {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.presentacion h2 {
+    font-size: 32px;
+    margin: 0 0 14px;
+}
+
+.presentacion p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Registro */
+
+.tarjeta-registro {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid #bdbdbd;
+    background-color: #ffffff;
+}
+
+.tarjeta-registro h3 {
+    margin: 0 0 24px;
+    font-size: 22px;
+}
+
+/* Campos */
+
+.campo {
+    margin-bottom: 22px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.campo input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+    background-color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+/* Ayuda */
+
+.ayuda {
+    margin: 7px 0 0;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.error,
+.errorlist {
+    color: #b00020;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.errorlist {
+    padding-left: 20px;
+}
+
+/* Botón */
+
+.boton-registro {
+    min-width: 155px;
+    min-height: 44px;
+    padding: 10px 24px;
+    border: 1px solid #777777;
+    background-color: #e6e6e6;
+    color: #242424;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton-registro:hover {
+    background-color: #d4d4d4;
+}
+
+/* Enlaces */
+
+.enlaces-registro {
+    margin-top: 24px;
+    border-top: 1px solid #dddddd;
+    padding-top: 18px;
+}
+
+.enlaces-registro p {
+    margin: 0 0 15px;
+    font-size: 14px;
+}
+
+.enlaces-registro a {
+    color: #242424;
+    font-size: 14px;
+}
+
+.enlaces-registro a:hover {
+    text-decoration: underline;
+}
+
+/* Pie de página */
+
+.pie-pagina {
+    height: 55px;
+    background-color: #f7f7f7;
+    border: 1px solid #cccccc;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 1350px) {
+    .barra-superior,
+    .contenedor {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+@media (max-width: 700px) {
+    .barra-superior {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navegacion {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .presentacion h2 {
+        font-size: 26px;
+    }
+
+    .tarjeta-registro {
+        padding: 18px;
+    }
+}
+
+/* Logo MYC Records */
+
+.barra-superior h1 {
+    margin: 0;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1;
+}
+
+.marca-nombre {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #242424;
+}
+
+.marca-subtitulo {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #666666;
+    padding-left: 2px;
+}
+
+/* Mostrar contraseña */
+
+.contenedor-contrasena {
+    position: relative;
+    width: 100%;
+}
+
+.contenedor-contrasena input {
+    width: 100%;
+    padding-right: 52px;
+    box-sizing: border-box;
+}
+
+.boton-ver-contrasena {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #555555;
+    cursor: pointer;
+}
+
+.boton-ver-contrasena:hover {
+    color: #111111;
+}
+
+.boton-ver-contrasena:focus-visible {
+    outline: 2px solid #555555;
+    outline-offset: 2px;
+}

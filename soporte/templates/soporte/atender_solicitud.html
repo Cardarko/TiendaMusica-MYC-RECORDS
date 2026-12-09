@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Atender solicitud - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'productos/panel_admin.css' %}"
+    >
+
+    <style>
+        .formulario-soporte {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .campo-soporte {
+            margin-bottom: 25px;
+        }
+
+        .campo-soporte label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .campo-soporte select,
+        .campo-soporte textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .campo-soporte textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .detalle-soporte {
+            padding: 18px;
+            margin-bottom: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .detalle-soporte p {
+            margin: 8px 0;
+        }
+
+        .descripcion-soporte {
+            white-space: pre-wrap;
+        }
+
+        /* Botones */
+        .acciones-soporte {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .acciones-soporte .boton-guardar,
+        .acciones-soporte .boton-volver {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .acciones-soporte .boton-guardar {
+            background: #171717;
+            border: 1px solid #171717;
+            color: #ffffff;
+        }
+
+        .acciones-soporte .boton-guardar:hover {
+            background: #383838;
+            border-color: #383838;
+            color: #ffffff;
+        }
+
+        .acciones-soporte .boton-volver {
+            background: #ffffff;
+            border: 1px solid #999999;
+            color: #171717;
+        }
+
+        .acciones-soporte .boton-volver:hover {
+            background: #f2f2f2;
+            color: #171717;
+        }
+
+        .acciones-soporte .boton-guardar:focus-visible,
+        .acciones-soporte .boton-volver:focus-visible {
+            outline: 2px solid #555555;
+            outline-offset: 3px;
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'panel_soporte' %}">
+                    Soporte Técnico
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Título -->
+        <section class="presentacion">
+            <h2>Atender solicitud #{{ solicitud.id }}</h2>
+
+        </section>
+
+        <!-- Mensajes -->
+        {% if messages %}
+            <section class="mensajes-sistema" aria-live="polite">
+                {% for message in messages %}
+                    <p class="mensaje mensaje-{{ message.tags }}">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <section class="seccion-productos formulario-soporte">
+
+            <h3>Información de la solicitud</h3>
+
+            <!-- Datos del cliente -->
+            <div class="detalle-soporte">
+
+                <p>
+                    <strong>Folio:</strong>
+                    #{{ solicitud.id }}
+                </p>
+
+                <p>
+                    <strong>Cliente:</strong>
+                    {{ solicitud.usuario.username }}
+                </p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    {{ solicitud.fecha_creacion|date:"d/m/Y H:i" }}
+                </p>
+
+                <p>
+                    <strong>Asunto:</strong>
+                    {{ solicitud.asunto }}
+                </p>
+
+                <p>
+                    <strong>Estado actual:</strong>
+                    {{ solicitud.get_estado_display }}
+                </p>
+
+            </div>
+
+            <h3>Descripción del problema</h3>
+
+            <div class="detalle-soporte">
+                <div class="descripcion-soporte">{{ solicitud.descripcion }}</div>
+            </div>
+
+            <!-- Formulario -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="campo-soporte">
+
+                    <label for="estado">
+                        Estado de la solicitud
+                    </label>
+
+                    <select
+                        name="estado"
+                        id="estado"
+                        required
+                    >
+
+                        {% for valor, nombre in estados %}
+
+                            <option
+                                value="{{ valor }}"
+                                {% if solicitud.estado == valor %}selected{% endif %}
+                            >
+                                {{ nombre }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="campo-soporte">
+
+                    <label for="respuesta">
+                        Respuesta al cliente
+                    </label>
+
+                    <textarea
+                        name="respuesta"
+                        id="respuesta"
+                        placeholder="Escribe aquí la respuesta para el cliente..."
+                    >{{ solicitud.respuesta }}</textarea>
+
+                    <p>
+                        Respuesta obligatoria al resolver.
+                    </p>
+
+                </div>
+
+                <!-- Acciones -->
+                <div class="acciones-soporte">
+
+                    <button
+                        type="submit"
+                        class="boton-guardar"
+                    >
+                        Guardar cambios
+                    </button>
+
+                    <a
+                        href="{% url 'panel_soporte' %}"
+                        class="boton-volver"
+                    >
+                        Volver al panel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

@@ -1,0 +1,355 @@
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #242424;
+}
+
+/* Menú */
+
+.encabezado {
+    background-color: #f7f7f7;
+    border: 1px solid #cccccc;
+}
+
+.barra-superior {
+    max-width: 1280px;
+    min-height: 87px;
+    margin: auto;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.barra-superior h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navegacion a {
+    color: #242424;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.navegacion a:hover {
+    text-decoration: underline;
+}
+
+/* Contenido */
+
+.contenedor {
+    max-width: 1280px;
+    min-height: 680px;
+    margin: 35px auto 80px;
+}
+
+.presentacion h2 {
+    margin: 0 0 14px;
+    font-size: 32px;
+}
+
+.presentacion p {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+/* Soporte */
+
+.contenido-soporte {
+    display: grid;
+    grid-template-columns: 1.88fr 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.tarjeta-soporte {
+    border: 1px solid #bdbdbd;
+    background-color: white;
+    padding: 24px;
+}
+
+.tarjeta-soporte h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+/* Formulario */
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #aaaaaa;
+    color: #242424;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+.campo input {
+    height: 44px;
+}
+
+.campo input[readonly] {
+    background-color: #f7f7f7;
+}
+
+.campo textarea {
+    height: 96px;
+    min-height: 96px;
+    resize: vertical;
+}
+
+.errorlist {
+    color: #b00020;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+/* Botones */
+
+.boton-soporte {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 24px;
+    background-color: #e6e6e6;
+    border: 1px solid #777777;
+    color: #242424;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton-soporte:hover {
+    background-color: #d4d4d4;
+}
+
+/* Estados */
+
+.tarjeta-estados > p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.lista-estados {
+    margin: 28px 0;
+}
+
+.lista-estados p {
+    margin: 0 0 24px;
+    font-size: 16px;
+}
+
+.enlace-soporte {
+    margin-top: 4px;
+}
+
+/* Pie de página */
+
+.pie-pagina {
+    height: 55px;
+    background-color: #f7f7f7;
+    border: 1px solid #cccccc;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 1350px) {
+    .barra-superior,
+    .contenedor {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+@media (max-width: 800px) {
+    .barra-superior {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navegacion {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .contenido-soporte {
+        grid-template-columns: 1fr;
+    }
+
+    .presentacion h2 {
+        font-size: 26px;
+    }
+
+    .tarjeta-soporte {
+        padding: 18px;
+    }
+}
+
+/* Solicitudes */
+
+.lista-solicitudes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjeta-solicitud {
+    padding: 24px;
+    border: 1px solid #bdbdbd;
+    background-color: #ffffff;
+}
+
+.encabezado-solicitud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.encabezado-solicitud h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.estado-solicitud {
+    padding: 8px 14px;
+    background-color: #eeeeee;
+    border: 1px solid #bdbdbd;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.datos-solicitud {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.datos-solicitud p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Descripción */
+
+.descripcion-solicitud {
+    border-top: 1px solid #dddddd;
+    padding-top: 18px;
+    margin-bottom: 20px;
+}
+
+.descripcion-solicitud h4 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.descripcion-solicitud p {
+    margin: 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Respuesta */
+
+.respuesta-solicitud {
+    padding: 18px;
+    background-color: #f7f7f7;
+    border: 1px solid #dddddd;
+}
+
+.respuesta-solicitud h4 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.respuesta-solicitud p {
+    margin: 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Botones */
+
+.acciones-solicitudes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 700px) {
+    .tarjeta-solicitud {
+        padding: 18px;
+    }
+
+    .encabezado-solicitud h3 {
+        font-size: 19px;
+    }
+}
+
+/* Logo MYC Records */
+
+.barra-superior h1 {
+    margin: 0;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1;
+}
+
+.marca-nombre {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #242424;
+}
+
+.marca-subtitulo {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #666666;
+    padding-left: 2px;
+}

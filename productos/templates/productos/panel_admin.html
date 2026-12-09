@@ -1,0 +1,1121 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Panel de administración - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+    <link rel="stylesheet" href="{% static 'productos/panel_admin.css' %}">
+
+    <style>
+        .contenedor {
+            padding-bottom: 50px;
+        }
+
+        .presentacion {
+            margin-bottom: 30px;
+        }
+
+        .presentacion h2 {
+            margin-bottom: 9px;
+        }
+
+        .presentacion p {
+            margin: 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .encabezado-seccion {
+            margin-bottom: 20px;
+        }
+
+        .encabezado-seccion h3 {
+            margin: 0 0 8px;
+            font-size: 21px;
+        }
+
+        .encabezado-seccion p {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Panel principal */
+        .panel-modulos {
+            margin-bottom: 45px;
+        }
+
+        .grid-modulos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .tarjeta-modulo {
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            min-width: 0;
+            min-height: 180px;
+            padding: 22px;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+            background: #fff;
+            transition: border-color 0.2s ease;
+        }
+
+        .tarjeta-modulo:hover {
+            border-color: #777;
+        }
+
+        .tarjeta-modulo h4 {
+            margin: 0 0 9px;
+            font-size: 18px;
+            line-height: 1.4;
+            color: #111;
+        }
+
+        .tarjeta-modulo p {
+            margin: 0 0 20px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .acciones-modulo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        /* Botones */
+        .boton-panel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-height: 36px;
+            padding: 9px 14px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background: #fff;
+            color: #111;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .boton-panel:hover {
+            background: #f2f2f2;
+        }
+
+        .boton-principal {
+            border-color: #111;
+            background: #111;
+            color: #fff;
+        }
+
+        .boton-principal:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .boton-eliminar {
+            background: #fff;
+            border: 1px solid #a52a2a;
+            color: #a52a2a;
+        }
+
+        .boton-eliminar:hover {
+            background: #a52a2a;
+            color: #fff;
+        }
+
+        .acciones-edicion {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .acciones-edicion form {
+            margin: 0;
+        }
+
+        .acciones-edicion button {
+            margin: 0;
+        }
+
+        /* Mensajes */
+        .aviso-panel {
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f5f5f5;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .aviso-panel.error {
+            background: #fbeaea;
+            border-color: #a52a2a;
+            color: #a52a2a;
+        }
+
+        .aviso-panel.success {
+            background: #edf5ed;
+            border-color: #688968;
+            color: #355735;
+        }
+
+        .aviso-panel.warning {
+            background: #fff8e8;
+            border-color: #c49a48;
+            color: #806020;
+        }
+
+        /* Inventario */
+        .seccion-inventario {
+            margin-bottom: 35px;
+        }
+
+        .cabecera-inventario {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 14px;
+        }
+
+        .cabecera-inventario h3 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .acciones-inventario {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .descripcion-inventario {
+            margin: 0 0 18px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Filtros */
+        .filtros-inventario {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .filtro-activo {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        .filtro-activo:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* Tablas */
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-admin {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-admin th,
+        .tabla-admin td {
+            padding: 13px 12px;
+            vertical-align: middle !important;
+        }
+
+        .tabla-admin th {
+            font-size: 12px;
+        }
+
+        .tabla-admin td {
+            font-size: 13px;
+        }
+
+        .columna-centrada {
+            text-align: center !important;
+        }
+
+        /* Portadas */
+        .disco-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .portada-disco {
+            display: block;
+            width: 52px !important;
+            height: 52px !important;
+            max-width: 52px !important;
+            max-height: 52px !important;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .sin-imagen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px !important;
+            height: 52px !important;
+            min-width: 52px;
+            padding: 4px;
+            box-sizing: border-box;
+            border-radius: 4px;
+            background: #f1f1f1;
+            color: #777;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .nombre-disco {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* Estados */
+        .estado-stock {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stock-disponible {
+            background: #f1f1f1;
+            color: #333;
+        }
+
+        .stock-agotado {
+            background: #f5eaea;
+            color: #992e2e;
+        }
+
+        .stock-oculto {
+            background: #e8e8e8;
+            color: #777;
+        }
+
+        .acciones-inferiores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        /* Herramientas */
+        .seccion-herramientas {
+            margin-top: 40px;
+            padding: 22px;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+            background: #fafafa;
+        }
+
+        .seccion-herramientas h3 {
+            margin: 0 0 8px;
+            font-size: 19px;
+        }
+
+        .seccion-herramientas p {
+            margin: 0 0 18px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .enlaces-herramientas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 1050px) {
+            .grid-modulos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .grid-modulos {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjeta-modulo {
+                min-height: auto;
+            }
+
+            .tabla-admin {
+                min-width: 750px;
+            }
+
+            .cabecera-inventario {
+                align-items: flex-start;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <!-- Menú -->
+    <header class="encabezado">
+
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'panel_administracion' %}">
+                    Administración
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'reporte_ventas' %}">
+                    Reportes
+                </a>
+
+                <span>|</span>
+
+                <a href="{% url 'panel_soporte' %}">
+                    Soporte
+                </a>
+
+            </nav>  
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Mensajes -->
+        {% if messages %}
+
+            <div aria-live="polite">
+
+                {% for message in messages %}
+
+                    <div class="aviso-panel {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>Panel de administración</h2>
+
+        </section>
+
+        <!-- Módulos -->
+        <section class="panel-modulos">
+
+            <div class="encabezado-seccion">
+
+                <h3>Administración general</h3>
+
+            </div>
+
+            <div class="grid-modulos">
+
+                <article class="tarjeta-modulo">
+
+                    <h4>Gestión de usuarios</h4>
+
+                    <div class="acciones-modulo">
+
+                        <a href="{% url 'gestionar_usuarios' %}"
+                           class="boton-panel boton-principal">
+                            Gestionar usuarios
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="tarjeta-modulo">
+
+                    <h4>Productos e inventario</h4>
+
+                    <div class="acciones-modulo">
+
+                        <a href="#inventario"
+                           class="boton-panel boton-principal">
+                            Gestionar discos
+                        </a>
+
+                        <a href="{% url 'crear_producto' %}"
+                           class="boton-panel">
+                            Agregar disco
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="tarjeta-modulo">
+
+                    <h4>Cajas misteriosas</h4>
+
+                    <div class="acciones-modulo">
+
+                        <a href="#cajas"
+                           class="boton-panel boton-principal">
+                            Gestionar cajas
+                        </a>
+
+                        <a href="{% url 'crear_caja' %}"
+                           class="boton-panel">
+                            Agregar caja
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="tarjeta-modulo">
+
+                    <h4>Pedidos y envíos</h4>
+
+                    <div class="acciones-modulo">
+
+                        <a href="{% url 'gestionar_pedidos' %}"
+                           class="boton-panel boton-principal">
+                            Ver pedidos
+                        </a>
+
+                        <a href="{% url 'gestionar_envios' %}"
+                           class="boton-panel">
+                            Envíos
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="tarjeta-modulo">
+
+                    <h4>Reportes de ventas</h4>
+
+                    <div class="acciones-modulo">
+
+                        <a href="{% url 'reporte_ventas' %}"
+                           class="boton-panel boton-principal">
+                            Ver reportes
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="tarjeta-modulo">
+
+                    <h4>Soporte Técnico</h4>
+
+                    <div class="acciones-modulo">
+
+                        <a href="{% url 'panel_soporte' %}"
+                           class="boton-panel boton-principal">
+                            Panel de Soporte
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Inventario de discos -->
+        <section class="seccion-inventario" id="inventario">
+
+            <div class="cabecera-inventario">
+
+                <h3>Inventario de discos</h3>
+
+                <div class="acciones-inventario">
+
+                    {% if ver_todos %}
+
+                        <a href="{% url 'panel_administracion' %}?discos={{ filtro_discos }}&amp;cajas={{ filtro_cajas }}#inventario"
+                           class="boton-panel">
+                            Ver menos
+                        </a>
+
+                    {% elif total_productos > 5 %}
+
+                        <a href="{% url 'panel_administracion' %}?inventario=todos&amp;discos={{ filtro_discos }}&amp;cajas={{ filtro_cajas }}#inventario"
+                           class="boton-panel">
+                            Ver todos
+                        </a>
+
+                    {% endif %}
+
+                    <a href="{% url 'crear_producto' %}"
+                       class="boton-panel boton-principal">
+                        Agregar disco
+                    </a>
+
+                </div>
+
+            </div>
+
+            <p class="descripcion-inventario">{{ productos|length }} de {{ total_productos }} discos.</p>
+
+            <!-- Filtros -->
+            <nav class="filtros-inventario">
+
+                <a href="{% url 'panel_administracion' %}?discos=visibles&amp;cajas={{ filtro_cajas }}#inventario"
+                   class="boton-panel {% if filtro_discos == 'visibles' %}filtro-activo{% endif %}">
+                    Visibles ({{ total_visibles }})
+                </a>
+
+                <a href="{% url 'panel_administracion' %}?discos=ocultos&amp;cajas={{ filtro_cajas }}#inventario"
+                   class="boton-panel {% if filtro_discos == 'ocultos' %}filtro-activo{% endif %}">
+                    Ocultos ({{ total_ocultos }})
+                </a>
+
+                <a href="{% url 'panel_administracion' %}?discos=todos&amp;cajas={{ filtro_cajas }}#inventario"
+                   class="boton-panel {% if filtro_discos == 'todos' %}filtro-activo{% endif %}">
+                    Todos ({{ total_visibles|add:total_ocultos }})
+                </a>
+
+            </nav>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-admin">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Disco</th>
+
+                            <th>Artista</th>
+
+                            <th class="columna-centrada">
+                                Precio
+                            </th>
+
+                            <th class="columna-centrada">
+                                Existencias
+                            </th>
+
+                            <th class="columna-centrada">
+                                Estado
+                            </th>
+
+                            <th class="columna-centrada">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for producto in productos %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="disco-info">
+
+                                        {% if producto.imagen %}
+
+                                            <img
+                                                src="{{ producto.imagen.url }}"
+                                                alt="Portada de {{ producto.nombre }}"
+                                                class="portada-disco"
+                                                loading="lazy"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="sin-imagen">
+                                                Sin imagen
+                                            </div>
+
+                                        {% endif %}
+
+                                        <strong class="nombre-disco">
+                                            {{ producto.nombre }}
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{ producto.artista }}
+                                </td>
+
+                                <td class="columna-centrada">
+                                    ${{ producto.precio|floatformat:2 }} MXN
+                                </td>
+
+                                <td class="columna-centrada">
+                                    {{ producto.cantidad }}
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {% if producto.estado|lower == 'oculto' %}
+
+                                        <span class="estado-stock stock-oculto">
+                                            Oculto
+                                        </span>
+
+                                    {% elif producto.cantidad > 0 %}
+
+                                        <span class="estado-stock stock-disponible">
+                                            Disponible
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado-stock stock-agotado">
+                                            Agotado
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Acciones del disco -->
+                                <td class="columna-centrada">
+
+                                    <div class="acciones-edicion">
+
+                                        <a href="{% url 'editar_producto' producto.id %}"
+                                           class="boton-panel boton-principal">
+                                            Editar
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{% url 'cambiar_estado_producto' producto.id %}">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden"
+                                                   name="discos"
+                                                   value="{{ filtro_discos }}">
+
+                                            <input type="hidden"
+                                                   name="cajas"
+                                                   value="{{ filtro_cajas }}">
+
+                                            <input type="hidden"
+                                                   name="inventario"
+                                                   value="{% if ver_todos %}todos{% endif %}">
+
+                                            {% if producto.estado|lower == 'oculto' %}
+
+                                                <button type="submit"
+                                                        name="visible"
+                                                        value="1"
+                                                        class="boton-panel">
+                                                    Mostrar
+                                                </button>
+
+                                            {% else %}
+
+                                                <button type="submit"
+                                                        name="visible"
+                                                        value="0"
+                                                        class="boton-panel">
+                                                    Ocultar
+                                                </button>
+
+                                            {% endif %}
+
+                                        </form>
+
+                                        <form method="POST"
+                                              action="{% url 'eliminar_producto' producto.id %}"
+                                              onsubmit="return confirm('¿Estás seguro de eliminar este disco? Esta acción no se puede deshacer.');">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden"
+                                                   name="discos"
+                                                   value="{{ filtro_discos }}">
+
+                                            <input type="hidden"
+                                                   name="cajas"
+                                                   value="{{ filtro_cajas }}">
+
+                                            <input type="hidden"
+                                                   name="inventario"
+                                                   value="{% if ver_todos %}todos{% endif %}">
+
+                                            <button type="submit"
+                                                    class="boton-panel boton-eliminar">
+                                                Eliminar
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="6">
+                                    No hay discos en esta vista.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% if ver_todos and total_productos > 5 %}
+
+                <div class="acciones-inferiores">
+
+                    <a href="{% url 'panel_administracion' %}?discos={{ filtro_discos }}&amp;cajas={{ filtro_cajas }}#inventario"
+                       class="boton-panel">
+                        Ver menos
+                    </a>
+
+                    <a href="#cajas"
+                       class="boton-panel">
+                        Ir a cajas misteriosas
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Inventario de cajas -->
+        <section class="seccion-inventario" id="cajas">
+
+            <div class="cabecera-inventario">
+
+                <h3>Inventario de cajas misteriosas</h3>
+
+                <div class="acciones-inventario">
+
+                    <a href="{% url 'crear_caja' %}"
+                       class="boton-panel boton-principal">
+                        Agregar caja
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Filtros -->
+            <nav class="filtros-inventario">
+
+                <a href="{% url 'panel_administracion' %}?discos={{ filtro_discos }}&amp;cajas=activas{% if ver_todos %}&amp;inventario=todos{% endif %}#cajas"
+                   class="boton-panel {% if filtro_cajas == 'activas' %}filtro-activo{% endif %}">
+                    Visibles ({{ total_activas }})
+                </a>
+
+                <a href="{% url 'panel_administracion' %}?discos={{ filtro_discos }}&amp;cajas=inactivas{% if ver_todos %}&amp;inventario=todos{% endif %}#cajas"
+                   class="boton-panel {% if filtro_cajas == 'inactivas' %}filtro-activo{% endif %}">
+                    Ocultas ({{ total_inactivas }})
+                </a>
+
+                <a href="{% url 'panel_administracion' %}?discos={{ filtro_discos }}&amp;cajas=todas{% if ver_todos %}&amp;inventario=todos{% endif %}#cajas"
+                   class="boton-panel {% if filtro_cajas == 'todas' %}filtro-activo{% endif %}">
+                    Todas ({{ total_activas|add:total_inactivas }})
+                </a>
+
+            </nav>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-admin">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Caja misteriosa</th>
+
+                            <th>Tipo</th>
+
+                            <th class="columna-centrada">
+                                Precio
+                            </th>
+
+                            <th class="columna-centrada">
+                                Existencias
+                            </th>
+
+                            <th class="columna-centrada">
+                                Discos por caja
+                            </th>
+
+                            <th class="columna-centrada">
+                                Estado
+                            </th>
+
+                            <th class="columna-centrada">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for caja in cajas %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="disco-info">
+
+                                        {% if caja.imagen %}
+
+                                            <img
+                                                src="{{ caja.imagen.url }}"
+                                                alt="Imagen de {{ caja.nombre }}"
+                                                class="portada-disco"
+                                                loading="lazy"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="sin-imagen">
+                                                Sin imagen
+                                            </div>
+
+                                        {% endif %}
+
+                                        <strong class="nombre-disco">
+                                            {{ caja.nombre }}
+                                        </strong>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+
+                                    {{ caja.get_tipo_display }}
+
+                                    {% if caja.genero %}
+
+                                        <span>
+                                            - {{ caja.genero }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="columna-centrada">
+                                    ${{ caja.precio|floatformat:2 }} MXN
+                                </td>
+
+                                <td class="columna-centrada">
+                                    {{ caja.cantidad }}
+                                </td>
+
+                                <td class="columna-centrada">
+                                    {{ caja.cantidad_discos }}
+                                </td>
+
+                                <td class="columna-centrada">
+
+                                    {% if not caja.activa %}
+
+                                        <span class="estado-stock stock-oculto">
+                                            Oculta
+                                        </span>
+
+                                    {% elif caja.cantidad == 0 %}
+
+                                        <span class="estado-stock stock-agotado">
+                                            Agotada
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado-stock stock-disponible">
+                                            Visible
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Acciones de la caja -->
+                                <td class="columna-centrada">
+
+                                    <div class="acciones-edicion">
+
+                                        <a href="{% url 'editar_caja' caja.id %}"
+                                           class="boton-panel boton-principal">
+                                            Editar
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{% url 'cambiar_estado_caja' caja.id %}">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden"
+                                                   name="discos"
+                                                   value="{{ filtro_discos }}">
+
+                                            <input type="hidden"
+                                                   name="cajas"
+                                                   value="{{ filtro_cajas }}">
+
+                                            <input type="hidden"
+                                                   name="inventario"
+                                                   value="{% if ver_todos %}todos{% endif %}">
+
+                                            {% if caja.activa %}
+
+                                                <button type="submit"
+                                                        name="activa"
+                                                        value="0"
+                                                        class="boton-panel">
+                                                    Ocultar
+                                                </button>
+
+                                            {% else %}
+
+                                                <button type="submit"
+                                                        name="activa"
+                                                        value="1"
+                                                        class="boton-panel">
+                                                    Mostrar
+                                                </button>
+
+                                            {% endif %}
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="7">
+                                    No hay cajas misteriosas en esta vista.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Herramientas adicionales -->
+        <section class="seccion-herramientas">
+
+            <h3>Otras herramientas</h3>
+
+            <div class="enlaces-herramientas">
+
+                <a href="{% url 'panel_marketing' %}"
+                   class="boton-panel">
+                    Panel de Marketing
+                </a>
+
+                <a href="{% url 'panel_marketing' %}"
+                   class="boton-panel">
+                    Gestionar promociones
+                </a>
+
+                <a href="{% url 'panel_soporte' %}"
+                   class="boton-panel">
+                    Solicitudes de soporte
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}

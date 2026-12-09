@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Editar envío - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <link rel="stylesheet" href="{% static 'productos/base.css' %}">
+
+    <style>
+        .contenedor-envio {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto 80px;
+        }
+
+        .presentacion {
+            margin-bottom: 25px;
+        }
+
+        .presentacion h2 {
+            margin-bottom: 10px;
+        }
+
+        .presentacion p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .formulario-envio {
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .grupo-campo {
+            margin-bottom: 22px;
+        }
+
+        .grupo-campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .grupo-campo input,
+        .grupo-campo select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .grupo-campo .errorlist {
+            margin-top: 8px;
+            color: #a52a2a;
+            font-size: 13px;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .boton-envio {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            background: #222;
+            color: #fff;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .boton-secundario {
+            background: #666;
+        }
+
+        @media (max-width: 600px) {
+            .formulario-envio {
+                padding: 20px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+                <span>|</span>
+                <a href="{% url 'panel_administracion' %}">
+                    Administración
+                </a>
+                <span>|</span>
+                <a href="{% url 'gestionar_envios' %}">
+                    Envíos
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor-envio">
+
+        <section class="presentacion">
+            <h2>Editar envío</h2>
+            <p>
+                Pedido #{{ envio.pedido.id }}
+                · Cliente: {{ envio.pedido.usuario.username }}
+            </p>
+        </section>
+
+        <!-- Formulario de envío -->
+        <form method="POST" class="formulario-envio">
+
+            {% csrf_token %}
+
+            {{ formulario.non_field_errors }}
+
+            {% for campo in formulario %}
+
+                <div class="grupo-campo">
+
+                    <label for="{{ campo.id_for_label }}">
+                        {{ campo.label }}
+                    </label>
+
+                    {{ campo }}
+                    {{ campo.errors }}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="acciones">
+
+                <button type="submit" class="boton-envio">
+                    Guardar cambios
+                </button>
+
+                <a href="{% url 'gestionar_envios' %}"
+                   class="boton-envio boton-secundario">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+{% endblock %}

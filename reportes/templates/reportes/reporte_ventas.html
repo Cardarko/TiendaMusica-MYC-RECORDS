@@ -1,0 +1,690 @@
+{% extends "base.html" %}
+{% load static %}
+{% load roles %}
+
+{% block titulo %}Reporte de ventas - MYC RECORDS{% endblock %}
+
+{% block estilos %}
+
+    <!-- Estilos generales -->
+    <link
+        rel="stylesheet"
+        href="{% static 'productos/base.css' %}"
+    >
+
+    <!-- Estilos de reportes -->
+    <link
+        rel="stylesheet"
+        href="{% static 'reportes/estilos.css' %}"
+    >
+
+    <style>
+        /* Encabezado compartido */
+        body .encabezado {
+            width: 100%;
+            background: #f7f7f7;
+            border: 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        body .encabezado .barra-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1280px;
+            min-height: 87px;
+            margin: 0 auto;
+            padding: 18px 0;
+            gap: 24px;
+        }
+
+        body .encabezado .marca {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-nombre {
+            display: block;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 26px !important;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        body .encabezado .marca-subtitulo {
+            display: block;
+            margin-top: 4px;
+            padding-left: 2px;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-size: 11px !important;
+            font-weight: 600;
+            letter-spacing: 5px;
+            line-height: 1.2;
+        }
+
+        body .encabezado .navegacion {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        body .encabezado .navegacion a,
+        body .encabezado .navegacion span {
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+        }
+
+        /* Estructura */
+        body .contenedor {
+            width: 90%;
+            max-width: 1280px;
+            min-height: 650px;
+            margin: 35px auto 80px;
+            padding-bottom: 45px;
+        }
+
+        /* Presentación */
+        body .presentacion {
+            margin-bottom: 30px;
+        }
+
+        body .presentacion h2 {
+            margin: 0 0 12px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 28px !important;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        body .presentacion p {
+            margin: 0;
+            color: #666;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Secciones */
+        .seccion-reportes {
+            margin-bottom: 38px;
+        }
+
+        .seccion-reportes h3 {
+            margin: 0 0 14px;
+            color: #242424;
+            font-family: Arial, sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .seccion-reportes > p {
+            margin: 0 0 18px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Tarjetas */
+        .tarjetas-resumen {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 240px), 1fr)
+            );
+            gap: 18px;
+        }
+
+        .tarjeta-estadistica {
+            box-sizing: border-box;
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid #dedede;
+            border-radius: 7px;
+            background: #fafafa;
+        }
+
+        .tarjeta-estadistica h4 {
+            margin: 0 0 12px;
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .tarjeta-estadistica p {
+            margin: 0;
+            color: #111;
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        /* Tablas */
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-reportes {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla-reportes th,
+        .tabla-reportes td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e9e9e9;
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        .tabla-reportes th {
+            background: #fafafa;
+            color: #555;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tabla-reportes td {
+            color: #333;
+            font-size: 13px;
+        }
+
+        .tabla-reportes tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .tabla-reportes td strong {
+            color: #111;
+            font-weight: 600;
+        }
+
+        .sin-datos {
+            padding: 22px !important;
+            color: #777 !important;
+            text-align: center !important;
+        }
+
+        /* Acciones */
+        .acciones-reportes {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        .boton-reporte {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-height: 36px;
+            padding: 9px 14px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background: #fff;
+            color: #111;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .boton-reporte:hover {
+            background: #f2f2f2;
+            color: #111;
+        }
+
+        /* Adaptación */
+        @media (max-width: 700px) {
+            body .encabezado .barra-superior {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            body .encabezado .navegacion {
+                justify-content: flex-start;
+            }
+
+            .tarjetas-resumen {
+                grid-template-columns: 1fr;
+            }
+
+            .tabla-reportes {
+                min-width: 650px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block contenido %}
+{% obtener_rol user as rol %}
+    <!-- Menú -->
+    <header class="encabezado">
+        <div class="barra-superior">
+
+            <h1 class="marca">
+                <span class="marca-nombre">MYC</span>
+                <span class="marca-subtitulo">RECORDS</span>
+            </h1>
+
+            <nav class="navegacion">
+
+                <a href="{% url 'lista_productos' %}">
+                    Catálogo
+                </a>
+
+                {% if rol == 'administrador' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_administracion' %}">
+                        Administración
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'reporte_ventas' %}">
+                        Reportes
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_soporte' %}">
+                        Soporte
+                    </a>
+
+                {% elif rol == 'marketing' %}
+
+                    <span>|</span>
+
+                    <a href="{% url 'panel_marketing' %}">
+                        Marketing
+                    </a>
+
+                    <span>|</span>
+
+                    <a href="{% url 'reporte_ventas' %}">
+                        Reportes
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Presentación -->
+        <section class="presentacion">
+
+            <h2>Reportes administrativos</h2>
+
+        </section>
+
+        <!-- Resumen general -->
+        <section class="seccion-reportes">
+
+            <h3>Resumen general</h3>
+
+            <div class="tarjetas-resumen">
+
+                <div class="tarjeta-estadistica">
+                    <h4>Total de pedidos</h4>
+                    <p>{{ total_pedidos }}</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h4>Ventas registradas</h4>
+
+                    <p>
+                        ${{ total_ventas|floatformat:2 }} MXN
+                    </p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h4>Artículos vendidos</h4>
+                    <p>{{ articulos_vendidos }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Top 10 -->
+        <section class="seccion-reportes">
+
+            <h3>Top 10 de discos más vendidos</h3>
+
+            <p>Pedidos confirmados, enviados y entregados. Solo ventas directas de discos.</p>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-reportes">
+
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Álbum</th>
+                            <th>Artista</th>
+                            <th>Unidades vendidas</th>
+                            <th>Ingresos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for producto in top_10_productos %}
+
+                            <tr>
+
+                                <!-- Posición -->
+                                <td>
+                                    <strong>
+                                        {{ forloop.counter }}
+                                    </strong>
+                                </td>
+
+                                <!-- Álbum -->
+                                <td>
+                                    <strong>
+                                        {{ producto.producto__nombre }}
+                                    </strong>
+                                </td>
+
+                                <!-- Artista -->
+                                <td>
+                                    {{ producto.producto__artista }}
+                                </td>
+
+                                <!-- Unidades -->
+                                <td>
+                                    {{ producto.unidades_vendidas }}
+                                </td>
+
+                                <!-- Ingresos -->
+                                <td>
+                                    ${{ producto.ingresos|floatformat:2 }} MXN
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="sin-datos">
+                                    Todavía no hay ventas suficientes
+                                    para mostrar productos en la clasificación.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Resumen de discos -->
+        <section class="seccion-reportes">
+
+            <h3>Ventas de discos</h3>
+
+            <div class="tarjetas-resumen">
+
+                <div class="tarjeta-estadistica">
+                    <h4>Discos vendidos</h4>
+                    <p>{{ productos_vendidos }}</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h4>Ingresos por discos</h4>
+
+                    <p>
+                        ${{ ingresos_productos|floatformat:2 }} MXN
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Resumen de cajas -->
+        <section class="seccion-reportes">
+
+            <h3>Ventas de cajas misteriosas</h3>
+
+            <div class="tarjetas-resumen">
+
+                <div class="tarjeta-estadistica">
+                    <h4>Cajas vendidas</h4>
+                    <p>{{ cajas_vendidas }}</p>
+                </div>
+
+                <div class="tarjeta-estadistica">
+                    <h4>Ingresos por cajas</h4>
+
+                    <p>
+                        ${{ ingresos_cajas|floatformat:2 }} MXN
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Ventas por álbum -->
+        <section class="seccion-reportes">
+
+            <h3>Ventas por álbum</h3>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-reportes">
+
+                    <thead>
+                        <tr>
+                            <th>Álbum</th>
+                            <th>Artista</th>
+                            <th>Unidades vendidas</th>
+                            <th>Pedidos</th>
+                            <th>Ingresos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for producto in ventas_por_producto %}
+
+                            <tr>
+
+                                <!-- Álbum -->
+                                <td>
+                                    <strong>
+                                        {{ producto.producto__nombre }}
+                                    </strong>
+                                </td>
+
+                                <!-- Artista -->
+                                <td>
+                                    {{ producto.producto__artista }}
+                                </td>
+
+                                <!-- Unidades -->
+                                <td>
+                                    {{ producto.unidades_vendidas }}
+                                </td>
+
+                                <!-- Pedidos -->
+                                <td>
+                                    {{ producto.pedidos_distintos }}
+                                </td>
+
+                                <!-- Ingresos -->
+                                <td>
+                                    ${{ producto.ingresos|floatformat:2 }} MXN
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="sin-datos">
+                                    Todavía no hay ventas de discos registradas.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Ventas por caja -->
+        <section class="seccion-reportes">
+
+            <h3>Ventas por caja misteriosa</h3>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-reportes">
+
+                    <thead>
+                        <tr>
+                            <th>Caja misteriosa</th>
+                            <th>Género</th>
+                            <th>Unidades vendidas</th>
+                            <th>Pedidos</th>
+                            <th>Ingresos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for caja in ventas_por_caja %}
+
+                            <tr>
+
+                                <!-- Caja -->
+                                <td>
+                                    <strong>
+                                        {{ caja.caja_misteriosa__nombre }}
+                                    </strong>
+                                </td>
+
+                                <!-- Género -->
+                                <td>
+                                    {{ caja.caja_misteriosa__genero }}
+                                </td>
+
+                                <!-- Unidades -->
+                                <td>
+                                    {{ caja.unidades_vendidas }}
+                                </td>
+
+                                <!-- Pedidos -->
+                                <td>
+                                    {{ caja.pedidos_distintos }}
+                                </td>
+
+                                <!-- Ingresos -->
+                                <td>
+                                    ${{ caja.ingresos|floatformat:2 }} MXN
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="5" class="sin-datos">
+                                    Todavía no hay ventas de cajas
+                                    misteriosas registradas.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Acciones -->
+        <div class="acciones-reportes">
+
+            {% if rol == 'marketing' %}
+
+                <a
+                    href="{% url 'panel_marketing' %}"
+                    class="boton-reporte"
+                >
+                    Volver a Marketing
+                </a>
+
+            {% elif rol == 'administrador' %}
+
+                <a
+                    href="{% url 'panel_administracion' %}"
+                    class="boton-reporte"
+                >
+                    Volver a Administración
+                </a>
+
+                {% if user.is_staff %}
+
+                    <a
+                        href="{% url 'admin:index' %}"
+                        class="boton-reporte"
+                    >
+                        Django Admin
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+            <a
+                href="{% url 'lista_productos' %}"
+                class="boton-reporte"
+            >
+                Volver al catálogo
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="pie-pagina"></footer>
+{% endblock %}
